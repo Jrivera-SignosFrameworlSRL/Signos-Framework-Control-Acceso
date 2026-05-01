@@ -1,0 +1,11 @@
+﻿========================================
+  SenseFace 2A — DATA QUERY FINGERTMP
+========================================
+Fecha       : 2026-05-01 10:00:43
+Dispositivo : NYU7253301136
+Comando     : C:51:DATA QUERY FINGERTMP PIN=4 FID=1
+Return      : -10 (Sin datos / Error)
+----------------------------------------
+(Sin datos — el registro puede no existir en el dispositivo)
+
+========================================

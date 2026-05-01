@@ -1,0 +1,23 @@
+﻿========================================
+  SenseFace 2A — DATA QUERY FINGERTMP
+========================================
+Fecha       : 2026-04-30 14:32:04
+Dispositivo : NYU7253600053
+Comando     : C:155:DATA QUERY FINGERTMP PIN=2
+Return      : 0 (OK)
+----------------------------------------
+
+  [OPLOG]
+
+  [OPLOG]
+
+  [OPLOG]
+
+  [FP]
+    PIN       : 2
+    FID       : 1
+    Size      : 1100
+    Valid     : 1
+    TMP       : SntTUzIxAAADODwECAUHCc7QAADrOG0BAAA0g+UjaTgNAUBkZgA2ADBclAA9AUdk4AAMOeBdsADlAOxkwjgyAbJLywDSAa9cKgBWAXJjTgCsOJZk0ADrAOEikTirACBZzwCdAcYQcQAuAVNkkwDmOClkrQD1AOpkoDhIATNkGgDuAXVzHwA7AfBk2ADhOGEwDwAuATMjGDhQAYA/1wDkAa8JJwBqAU851ABgOW4giQACAfRkOTgoAWdifwAKACZcNgDYAAZkWwBjOUVjyAApAelOEjj+AN4VpwCjASRlTACtAA5k0gDSOOkmxADDAGQk+jY3EHrt7Q1M9l0+WBVyBcr2+AfxVMd8ofxiBOuKq7O0C54I8QDYgSXEnPRZJX0HFXo5Tfr75vzS9deHy7K3/3eCbhbro0is6xU+DgclsPXpHYfrGQhGDQMC7tWU8okPgIOEiNmsSHwt/dVyEHkSZ3OEgIOpCXt5DihUEcWScQCEgDrH/N3B4uHTIPEiGgD/xvDiAocGmciDeL6IKpH3B7XP7KsGII7hkR8GKvP9rH9BgNiBvsd3gNpr8OfQ901fxgiv6o/rCImh3N4MNnoWf/Z2bI3T/QcgJQHEcRKqBgB+hxdTjwkDXIcQPcIrBsVNjzv/QAMAppXfwAQ4PJMD/8Az1wA3pAFL/0D/wIbAQzEBlqoa/1QFxPg3AVCtBv41OsD9x1FZDQCSredbWwb8wgQASK9FlRI4Kqn0Mf81OkHD+VsEAFCzEPgVAy/P3Pz//PwE/vzFwf//wD3ArA4Dus8iRkTAc4sMA0bTJ1P//0mUEQMi0uf+/iMph/49KAE61v38/zgx/Mf+/i7/AwD32278BACy5ynA+AsDbektLv8qQ9EAENrowCz//f47QEjH/DYLAGn27jDDw8H9RAQArTItWD4BPPlxxf44wg8oBSLxQsfqMvrD+fsQACTv6Tj7+Rn8MP41BRBNBDP4MAkQaBBAOv0yYhEQDg3wxAT8+8L9+/7///07+sI8ES8dbToE1cYoDD0HEGwxUDv+Oz4RcjFJ/v2GBBOrQUkuBBCYhT0jPBGmTDejA9UpVEzBUkIAC0PEAAMzRFI=
+
+========================================

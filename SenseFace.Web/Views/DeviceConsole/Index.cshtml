@@ -1,0 +1,359 @@
+@{ ViewData["Title"] = "Consola ADMS"; }
+@Html.AntiForgeryToken()
+
+<style>
+    #adms-console {
+        background: #0d1117;
+        color: #c9d1d9;
+        font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+        font-size: 0.82rem;
+        border-radius: 8px;
+        height: 420px;
+        overflow-y: auto;
+        padding: 12px 14px;
+        border: 1px solid #30363d;
+    }
+    #adms-console .log-row { display: flex; gap: 10px; padding: 1px 0; line-height: 1.55; }
+    #adms-console .log-row:hover { background: #161b22; border-radius: 4px; }
+    #adms-console .ts   { color: #6e7681; min-width: 86px; flex-shrink: 0; }
+    #adms-console .sn   { color: #79c0ff; min-width: 110px; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #adms-console .dir-in  { color: #3fb950; font-weight: 700; min-width: 26px; }
+    #adms-console .dir-out { color: #f78166; font-weight: 700; min-width: 26px; }
+    #adms-console .lbl  { color: #e3b341; min-width: 120px; flex-shrink: 0; }
+    #adms-console .det  { color: #c9d1d9; word-break: break-all; }
+    #adms-console .sys  { color: #8b949e; font-style: italic; }
+
+    #queue-table { font-size: 0.82rem; }
+    .status-pill { font-size: 0.72rem; padding: 2px 8px; border-radius: 20px; }
+    .pill-Pending      { background:#388bfd22; color:#58a6ff; border:1px solid #388bfd55; }
+    .pill-Sent         { background:#e3b34122; color:#e3b341; border:1px solid #e3b34155; }
+    .pill-Acknowledged { background:#3fb95022; color:#3fb950; border:1px solid #3fb95055; }
+    .pill-Failed       { background:#f7816622; color:#f78166; border:1px solid #f7816655; }
+
+    .cmd-input { font-family: 'Cascadia Code','Consolas','Courier New',monospace; font-size:0.82rem; }
+    #payload-input { min-height: 70px; }
+    .console-toolbar { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:10px 14px; margin-bottom:10px; }
+</style>
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="mb-0"><i class="bi bi-terminal me-2 text-success"></i>Consola ADMS</h2>
+    <div class="d-flex gap-2">
+        <button class="btn btn-sm btn-outline-secondary" onclick="toggleAutoScroll(this)">
+            <i class="bi bi-arrow-down-circle me-1"></i>Auto-scroll <span id="autoscroll-state">ON</span>
+        </button>
+        <button class="btn btn-sm btn-outline-danger" onclick="clearConsole()">
+            <i class="bi bi-trash me-1"></i>Limpiar consola
+        </button>
+    </div>
+</div>
+
+<div class="row g-3">
+
+    <!-- ── Columna izquierda: terminal + cola ─────────────────────────── -->
+    <div class="col-lg-8">
+
+        <!-- Terminal -->
+        <div id="adms-console">
+            <div class="log-row"><span class="sys">── SenseFace ADMS Console — esperando tráfico del dispositivo… ──</span></div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-2 mb-3 text-muted small">
+            <span><i class="bi bi-circle-fill me-1" style="font-size:.5rem; color:#3fb950"></i>IN = dispositivo → servidor</span>
+            <span><i class="bi bi-circle-fill me-1" style="font-size:.5rem; color:#f78166"></i>OUT = servidor → dispositivo</span>
+            <span id="log-count">0 eventos</span>
+        </div>
+
+        <!-- Cola de comandos -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center py-2">
+                <span class="fw-semibold small"><i class="bi bi-list-task me-1"></i>Cola de comandos (últimos 50)</span>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-secondary py-0" onclick="loadQueue()">
+                        <i class="bi bi-arrow-clockwise me-1"></i>Actualizar
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger py-0" onclick="clearQueue()">
+                        <i class="bi bi-trash me-1"></i>Limpiar entregados
+                    </button>
+                    <button class="btn btn-sm btn-danger py-0" onclick="clearPending()" title="Elimina comandos que aún no se han enviado al equipo">
+                        <i class="bi bi-x-octagon me-1"></i>Limpiar pendientes
+                    </button>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div style="max-height:240px; overflow-y:auto;">
+                    <table class="table table-sm mb-0" id="queue-table">
+                        <thead class="table-dark sticky-top">
+                            <tr>
+                                <th>CmdId</th>
+                                <th>SN</th>
+                                <th>Tipo</th>
+                                <th>Payload</th>
+                                <th>Estado</th>
+                                <th>Creado</th>
+                                <th>Enviado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="queue-body">
+                            <tr><td colspan="7" class="text-center text-muted py-3">Cargando…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Columna derecha: panel de envío ───────────────────────────── -->
+    <div class="col-lg-4">
+
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header py-2">
+                <span class="fw-semibold small"><i class="bi bi-send me-1 text-primary"></i>Enviar comando al dispositivo</span>
+            </div>
+            <div class="card-body d-flex flex-column gap-3">
+
+                <!-- Dispositivo -->
+                <div>
+                    <label class="form-label small fw-semibold mb-1">Dispositivo</label>
+                    <select id="cmd-device" class="form-select form-select-sm cmd-input">
+                        @foreach (var d in (ViewBag.Devices as List<SenseFace.Domain.Entities.Device> ?? new()))
+                        {
+                            <option value="@d.SerialNumber">@d.Name — @d.SerialNumber</option>
+                        }
+                    </select>
+                </div>
+
+                <!-- Tipo de comando (preset) -->
+                <div>
+                    <label class="form-label small fw-semibold mb-1">Tipo / Preset</label>
+                    <select id="cmd-preset" class="form-select form-select-sm cmd-input" onchange="applyPreset(this.value)">
+                        <option value="">— Personalizado —</option>
+                        <optgroup label="DATA QUERY (guarda .txt)">
+                            <option value="QUERY USERINFO">DATA QUERY USERINFO — Datos del usuario</option>
+                            <option value="QUERY FINGERTMP">DATA QUERY FINGERTMP — Template de huella</option>
+                        </optgroup>
+                        <optgroup label="Comandos de control">
+                            <option value="REBOOT">REBOOT — Reiniciar dispositivo</option>
+                            <option value="INFO">INFO — Información del dispositivo</option>
+                            <option value="CHECK">CHECK — Verificar conectividad</option>
+                        </optgroup>
+                        <optgroup label="Gestión de usuarios">
+                            <option value="DATA USER">DATA USER — Registrar usuario</option>
+                            <option value="DATA DELETE userinfo">DATA DELETE — Borrar usuario</option>
+                            <option value="ENROLL_FP">ENROLL_FP — Capturar huella</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- Tipo de comando (texto) -->
+                <div>
+                    <label class="form-label small fw-semibold mb-1">CommandType</label>
+                    <input id="cmd-type" type="text" class="form-control form-control-sm cmd-input"
+                           placeholder="ej. DATA USER" />
+                </div>
+
+                <!-- Payload -->
+                <div>
+                    <label class="form-label small fw-semibold mb-1">
+                        Payload
+                        <span class="text-muted fw-normal">(el prefijo C:{id}: se añade automáticamente)</span>
+                    </label>
+                    <textarea id="payload-input" class="form-control form-control-sm cmd-input"
+                              placeholder="ej. DATA USER PIN=001&#x9;Name=Juan&#x9;Password=&#x9;Card=&#x9;Role=0&#x9;StartTime=0&#x9;EndTime=0&#x9;"></textarea>
+                </div>
+
+                <button class="btn btn-primary btn-sm mt-auto" onclick="sendCommand()">
+                    <i class="bi bi-send-fill me-1"></i>Encolar comando
+                </button>
+
+                <!-- Referencia rápida -->
+                <div class="mt-2">
+                    <button class="btn btn-link btn-sm p-0 text-muted" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#ref-panel">
+                        <i class="bi bi-info-circle me-1"></i>Referencia de comandos
+                    </button>
+                    <div class="collapse mt-2" id="ref-panel">
+                        <div class="card card-body p-2 small text-muted" style="font-size:0.75rem; font-family:monospace;">
+                            <div class="mb-1"><b>DATA USER</b></div>
+                            <div>PIN=&lt;id&gt; TAB Name=&lt;n&gt; TAB Password= TAB Card= TAB Role=0 TAB StartTime=0 TAB EndTime=0 TAB</div>
+                            <hr class="my-1"/>
+                            <div class="mb-1"><b>DATA DELETE fingertmp</b></div>
+                            <div>tablename=fingertmp PIN=&lt;id&gt; TAB FPIndex=255 TAB</div>
+                            <hr class="my-1"/>
+                            <div class="mb-1"><b>DATA DELETE userinfo</b></div>
+                            <div>userinfo PIN=&lt;id&gt; TAB</div>
+                            <hr class="my-1"/>
+                            <div class="mb-1"><b>ENROLL_FP</b></div>
+                            <div>PIN=&lt;id&gt; TAB FPIndex=1 TAB Duress=0 TAB</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+var token       = $('input[name="__RequestVerificationToken"]').val();
+var autoScroll  = true;
+var logCount    = 0;
+var $console    = $('#adms-console');
+
+// ── SignalR: escuchar AdmsLog ─────────────────────────────────────────────────
+
+window.sfHub.on('AdmsLog', function (data) {
+    appendLog(data);
+    if (autoScroll) $console.scrollTop($console[0].scrollHeight);
+});
+
+function appendLog(d) {
+    logCount++;
+    $('#log-count').text(logCount + ' evento' + (logCount === 1 ? '' : 's'));
+
+    var dirClass = d.direction === 'IN' ? 'dir-in' : 'dir-out';
+    var dirText  = d.direction === 'IN' ? '▼' : '▲';
+
+    var row =
+        '<div class="log-row">' +
+        '<span class="ts">'  + escHtml(d.ts)     + '</span>' +
+        '<span class="' + dirClass + '">' + dirText + '</span>' +
+        '<span class="sn">'  + escHtml(d.sn)     + '</span>' +
+        '<span class="lbl">' + escHtml(d.label)  + '</span>' +
+        '<span class="det">' + escHtml(d.detail) + '</span>' +
+        '</div>';
+
+    $console.append(row);
+
+    // Mantener máximo 500 filas para no saturar el DOM
+    var rows = $console.find('.log-row');
+    if (rows.length > 500) rows.first().remove();
+}
+
+function escHtml(s) {
+    return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+// ── Controles de la consola ───────────────────────────────────────────────────
+
+function toggleAutoScroll(btn) {
+    autoScroll = !autoScroll;
+    $('#autoscroll-state').text(autoScroll ? 'ON' : 'OFF');
+    $(btn).toggleClass('btn-outline-secondary btn-outline-warning');
+}
+
+function clearConsole() {
+    $console.html('<div class="log-row"><span class="sys">── Consola limpiada ──</span></div>');
+    logCount = 0;
+    $('#log-count').text('0 eventos');
+}
+
+// ── Cola de comandos ──────────────────────────────────────────────────────────
+
+function loadQueue() {
+    $.getJSON('@Url.Action("Queue","DeviceConsole")', function (data) {
+        if (!data.length) {
+            $('#queue-body').html('<tr><td colspan="7" class="text-center text-muted py-2">Sin comandos</td></tr>');
+            return;
+        }
+        var rows = data.map(function (r) {
+            return '<tr>' +
+                '<td><code>' + r.commandId + '</code></td>' +
+                '<td><code class="text-info">' + escHtml(r.deviceSerial) + '</code></td>' +
+                '<td><span class="text-warning">' + escHtml(r.commandType) + '</span></td>' +
+                '<td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + escHtml(r.payload) + '">' +
+                    '<code class="small">' + escHtml(r.payload) + '</code></td>' +
+                '<td><span class="status-pill pill-' + r.status + '">' + r.status + '</span></td>' +
+                '<td class="text-muted">' + r.createdAt + '</td>' +
+                '<td class="text-muted">' + (r.sentAt || '—') + '</td>' +
+                '</tr>';
+        });
+        $('#queue-body').html(rows.join(''));
+    });
+}
+
+function clearPending() {
+    if (!confirm('¿Eliminar TODOS los comandos pendientes (los que aún no se han enviado al equipo)?\n\nÚtil para descartar payloads obsoletos. Esta acción es irreversible.')) return;
+    $.ajax({
+        url: '@Url.Action("ClearPending","DeviceConsole")',
+        type: 'POST',
+        data: { __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val() },
+        success: function (res) {
+            loadQueue();
+            sfToast('Eliminados ' + (res.deleted ?? 0) + ' comando(s) pendiente(s).', 'success');
+        },
+        error: function () { sfToast('Error al limpiar pendientes.', 'danger'); }
+    });
+}
+
+function clearQueue() {
+    if (!confirm('¿Limpiar los comandos ya enviados/confirmados?')) return;
+    $.ajax({
+        url: '@Url.Action("ClearQueue","DeviceConsole")',
+        type: 'POST',
+        data: { __RequestVerificationToken: token },
+        success: function () { loadQueue(); sfToast('Cola limpiada.', 'success'); },
+        error: function ()   { sfToast('Error al limpiar la cola.', 'danger'); }
+    });
+}
+
+// ── Enviar comando ────────────────────────────────────────────────────────────
+
+var presets = {
+    'QUERY USERINFO':        { type: 'DATA QUERY',   payload: 'DATA QUERY USERINFO PIN=' },
+    'QUERY FINGERTMP':       { type: 'DATA QUERY',   payload: 'DATA QUERY FINGERTMP PIN=' },
+    'REBOOT':                { type: 'REBOOT',       payload: 'REBOOT' },
+    'INFO':                  { type: 'INFO',         payload: 'INFO' },
+    'DATA USER':             { type: 'DATA USER',    payload: 'DATA USER PIN=\tName=\tPassword=\tCard=\tRole=0\tStartTime=0\tEndTime=0\t' },
+    'DATA DELETE userinfo':  { type: 'DATA DELETE',  payload: 'DATA DELETE userinfo PIN=\t' },
+    'ENROLL_FP':             { type: 'ENROLL_FP',    payload: 'ENROLL_FP PIN=\tFID=0\tDuress=0\t' },
+    'CHECK':                 { type: 'CHECK',        payload: 'CHECK' }
+};
+
+function applyPreset(val) {
+    if (!val || !presets[val]) return;
+    var p = presets[val];
+    $('#cmd-type').val(p.type);
+    $('#payload-input').val(p.payload);
+}
+
+function sendCommand() {
+    var serial  = $('#cmd-device').val();
+    var type    = $('#cmd-type').val().trim() || 'MANUAL';
+    var payload = $('#payload-input').val().trim();
+
+    if (!serial)  { sfToast('Selecciona un dispositivo.', 'warning'); return; }
+    if (!payload) { sfToast('El payload no puede estar vacío.', 'warning'); return; }
+
+    $.ajax({
+        url: '@Url.Action("Send","DeviceConsole")',
+        type: 'POST',
+        data: {
+            deviceSerial: serial,
+            commandType:  type,
+            payload:      payload,
+            __RequestVerificationToken: token
+        },
+        success: function (res) {
+            sfToast('Comando encolado (CmdId=' + res.commandId + ').', 'success');
+            $('#cmd-preset').val('');
+            $('#cmd-type').val('');
+            $('#payload-input').val('');
+            loadQueue();
+        },
+        error: function (xhr) {
+            sfToast(xhr.responseJSON?.error || 'Error al encolar el comando.', 'danger');
+        }
+    });
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+
+loadQueue();
+setInterval(loadQueue, 8000);
+</script>
+}

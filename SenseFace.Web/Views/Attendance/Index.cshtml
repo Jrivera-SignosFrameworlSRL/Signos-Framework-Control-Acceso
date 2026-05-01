@@ -1,0 +1,110 @@
+@model List<SenseFace.Domain.Entities.AttendanceLog>
+@{ ViewData["Title"] = "Registro de Asistencia"; }
+
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <h2 class="mb-0"><i class="bi bi-clock-history me-2 text-primary"></i>Registro de Asistencia</h2>
+    <div class="d-flex align-items-center gap-2">
+        <span id="att-live-badge" class="badge bg-success">
+            <i class="bi bi-broadcast me-1"></i>EN VIVO
+        </span>
+        <span class="badge bg-secondary" id="att-count">@Model.Count marcas</span>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0" id="att-table">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>ID</th>
+                        <th>Empleado</th>
+                        <th>Fecha / Hora</th>
+                        <th>Estado</th>
+                        <th>Verificación</th>
+                        <th>Dispositivo</th>
+                        <th>Recibido</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var log in Model)
+                    {
+                        <tr>
+                            <td>@log.Id</td>
+                            <td><code>@log.ZkUserId</code></td>
+                            <td>@(log.Employee?.Name ?? "<em>-</em>")</td>
+                            <td>@log.PunchTime.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                            <td>
+                                @if (log.InOutStatus == InOutStatus.CheckIn)
+                                { <span class="badge bg-success-subtle text-success border border-success-subtle">Entrada</span> }
+                                else if (log.InOutStatus == InOutStatus.CheckOut)
+                                { <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Salida</span> }
+                                else
+                                { <span class="badge bg-secondary-subtle text-secondary border">@log.InOutStatus</span> }
+                            </td>
+                            <td><span class="badge bg-light text-dark border">@log.VerifyMode</span></td>
+                            <td>@(log.Device?.Name ?? "-")</td>
+                            <td class="text-muted small">@log.ReceivedAt.ToString("HH:mm:ss")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+$(function () {
+    // Inicializar DataTables con la tabla de asistencia
+    var dt = $('#att-table').DataTable({
+        order: [[0, 'desc']],
+        pageLength: 25,
+        language: {
+            url: 'https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-ES.json'
+        },
+        columnDefs: [{ targets: [4,5], orderable: false }]
+    });
+
+    // Actualiza el badge de conteo
+    function updateCount() {
+        var n = dt.rows().count();
+        $('#att-count').text(n + ' marcas');
+    }
+
+    // SignalR: recibir nueva marca y prepend a DataTables
+    window.sfHub.on("NewAttendance", function (log) {
+        var status;
+        if (log.inOutStatus === "CheckIn")
+            status = '<span class="badge bg-success-subtle text-success border border-success-subtle">Entrada</span>';
+        else if (log.inOutStatus === "CheckOut")
+            status = '<span class="badge bg-danger-subtle text-danger border border-danger-subtle">Salida</span>';
+        else
+            status = '<span class="badge bg-secondary-subtle text-secondary border">' + log.inOutStatus + '</span>';
+
+        var verify = '<span class="badge bg-light text-dark border">' + log.verifyMode + '</span>';
+
+        // Agregar fila al DataTable sin reordenar para que quede primera
+        dt.row.add([
+            log.id,
+            '<code>' + (log.zkUserId || '-') + '</code>',
+            log.employeeName || '-',
+            new Date(log.punchTime).toLocaleString('es-DO'),
+            status,
+            verify,
+            log.deviceName || '-',
+            new Date(log.receivedAt).toLocaleTimeString('es-DO')
+        ]).draw(false);
+
+        updateCount();
+
+        // Flash del badge
+        $('#att-live-badge').addClass('opacity-25');
+        setTimeout(function () { $('#att-live-badge').removeClass('opacity-25'); }, 400);
+    });
+
+    updateCount();
+});
+</script>
+}

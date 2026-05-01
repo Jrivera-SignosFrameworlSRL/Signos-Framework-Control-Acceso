@@ -1,0 +1,211 @@
+@model List<SenseFace.Domain.Entities.Employee>
+@{ ViewData["Title"] = "Empleados"; }
+
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <h2 class="mb-0"><i class="bi bi-people me-2 text-primary"></i>Empleados</h2>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#empModal" onclick="openCreateModal()">
+        <i class="bi bi-plus-lg me-1"></i>Nuevo empleado
+    </button>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0" id="emp-table">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Departamento</th>
+                        <th>Privilegio</th>
+                        <th>Estado</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var emp in Model)
+                    {
+                        <tr id="emp-row-@emp.Id">
+                            <td>@emp.Name</td>
+                            <td>@(emp.Department ?? "-")</td>
+                            <td>
+                                @if (emp.Privilege == 14)
+                                { <span class="badge bg-danger">Admin</span> }
+                                else
+                                { <span class="badge bg-secondary">Usuario</span> }
+                            </td>
+                            <td>
+                                @if (emp.IsActive)
+                                { <span class="badge bg-success-subtle text-success border border-success-subtle">Activo</span> }
+                                else
+                                { <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Inactivo</span> }
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-primary me-1"
+                                        onclick="openEditModal(@emp.Id)">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger"
+                                        onclick="deleteEmployee(@emp.Id, '@emp.Name')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Crear / Editar Empleado -->
+<div class="modal fade" id="empModal" tabindex="-1" aria-labelledby="empModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="empModalLabel">Empleado</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="emp-form" novalidate>
+                @Html.AntiForgeryToken()
+                <input type="hidden" id="emp-id" name="id" value="0" />
+                <div class="modal-body">
+                    <div id="emp-alert" class="alert d-none"></div>
+                    <div class="mb-3">
+                        <label class="form-label">PIN <span class="text-danger" id="emp-zkuserid-required">*</span></label>
+                        <input id="emp-zkuserid" name="ZkUserId" class="form-control" maxlength="20" />
+                        <div class="invalid-feedback">El PIN es obligatorio.</div>
+                        <div class="form-text" id="emp-zkuserid-hint">Número único que identifica al empleado en el dispositivo.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Nombre completo <span class="text-danger">*</span></label>
+                        <input id="emp-name" name="Name" class="form-control" maxlength="120" required />
+                        <div class="invalid-feedback">El nombre es obligatorio.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Departamento</label>
+                        <input id="emp-dept" name="Department" class="form-control" maxlength="80" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Privilegio</label>
+                        <select id="emp-priv" name="Privilege" class="form-select">
+                            <option value="0">Usuario</option>
+                            <option value="14">Administrador</option>
+                        </select>
+                    </div>
+                    <div class="form-check mb-3" id="emp-active-group">
+                        <input type="checkbox" id="emp-active" name="IsActive" class="form-check-input" value="true" checked />
+                        <label class="form-check-label" for="emp-active">Activo</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="emp-save-btn">
+                        <span class="spinner-border spinner-border-sm d-none me-1" id="emp-spinner"></span>
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Progreso (sincronización) -->
+<div class="modal fade" id="progressModal" tabindex="-1" data-bs-backdrop="static" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center py-4">
+                <div class="spinner-border text-primary mb-3" style="width:3rem;height:3rem;"></div>
+                <p class="mb-0 fw-semibold" id="progress-msg">Procesando...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+var empTable = $('#emp-table').DataTable({
+    pageLength: 25,
+    language: { url: 'https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-ES.json' },
+    order: [[0, 'asc']],
+    columnDefs: [{ targets: [4], orderable: false }]
+});
+
+var empModal    = new bootstrap.Modal(document.getElementById('empModal'));
+var progressModal = new bootstrap.Modal(document.getElementById('progressModal'));
+
+function openCreateModal() {
+    $('#empModalLabel').text('Nuevo empleado');
+    $('#emp-id').val(0);
+    $('#emp-zkuserid').val('').prop('readonly', false).attr('required', true);
+    $('#emp-zkuserid-required').show();
+    $('#emp-zkuserid-hint').text('Número único que identifica al empleado en el dispositivo.');
+    $('#emp-name').val('');
+    $('#emp-dept').val('');
+    $('#emp-priv').val(0);
+    $('#emp-active').prop('checked', true);
+    $('#emp-active-group').hide();
+    $('#emp-alert').addClass('d-none').text('');
+    $('#emp-form').removeClass('was-validated');
+}
+
+function openEditModal(id) {
+    $('#emp-alert').addClass('d-none').text('');
+    $.getJSON('@Url.Action("Edit","Employee")/' + id, function (data) {
+        $('#empModalLabel').text('Editar empleado');
+        $('#emp-id').val(data.id);
+        $('#emp-zkuserid').val(data.zkUserId).prop('readonly', true).removeAttr('required');
+        $('#emp-zkuserid-required').hide();
+        $('#emp-zkuserid-hint').text('El PIN no se puede modificar una vez asignado.');
+        $('#emp-name').val(data.name);
+        $('#emp-dept').val(data.department || '');
+        $('#emp-priv').val(data.privilege);
+        $('#emp-active').prop('checked', data.isActive);
+        $('#emp-active-group').show();
+        $('#emp-form').removeClass('was-validated');
+        empModal.show();
+    });
+}
+
+$('#emp-form').on('submit', function (e) {
+    e.preventDefault();
+    if (!this.checkValidity()) { $(this).addClass('was-validated'); return; }
+
+    var id  = parseInt($('#emp-id').val());
+    var url = id > 0
+        ? '@Url.Action("Edit","Employee")/' + id
+        : '@Url.Action("Create","Employee")';
+
+    $('#emp-spinner').removeClass('d-none');
+    $('#emp-save-btn').prop('disabled', true);
+
+    $.ajax({
+        url: url,
+        type: 'POST',
+        data: $(this).serialize(),
+        success: function () {
+            empModal.hide();
+            location.reload();
+        },
+        error: function (xhr) {
+            var msg = xhr.responseJSON?.error || 'Error al guardar.';
+            $('#emp-alert').removeClass('d-none').addClass('alert-danger').text(msg);
+        },
+        complete: function () {
+            $('#emp-spinner').addClass('d-none');
+            $('#emp-save-btn').prop('disabled', false);
+        }
+    });
+});
+
+function deleteEmployee(id, name) {
+    if (!confirm('¿Eliminar a "' + name + '"? Esta acción es irreversible.')) return;
+    sfShowProgress('Eliminando empleado...');
+    $.post('@Url.Action("Delete","Employee")/' + id, $('[name=__RequestVerificationToken]').serialize(), function () {
+        $('#emp-row-' + id).remove();
+        empTable.row('#emp-row-' + id).remove().draw(false);
+    }).fail(function () {
+        alert('No se pudo eliminar el empleado.');
+    }).always(function () { sfHideProgress(); });
+}
+</script>
+}

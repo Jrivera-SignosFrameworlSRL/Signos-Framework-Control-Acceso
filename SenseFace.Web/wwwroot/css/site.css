@@ -1,0 +1,44 @@
+/* SenseFace — estilos globales */
+
+body {
+    background-color: #f5f6fa;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Navbar */
+.navbar-brand { letter-spacing: .5px; }
+
+/* Cards */
+.card { border-radius: .75rem; }
+
+/* Tablas: filas nuevas reciben un flash de color */
+@keyframes rowHighlight {
+    from { background-color: #fff3cd; }
+    to   { background-color: transparent; }
+}
+tr.table-warning { animation: rowHighlight 2s ease-out forwards; }
+
+/* DataTables dentro de cards sin bordes extra */
+.dataTables_wrapper .dataTables_filter input { border-radius: .375rem; }
+.dataTables_wrapper .dataTables_length select { border-radius: .375rem; }
+
+/* Badge live pulsante */
+#live-badge, #att-live-badge {
+    transition: opacity .25s ease;
+}
+
+/* Spinner modal de progreso */
+#progressModal .modal-content {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.175);
+}
+
+/* Tarjetas de dispositivos */
+#device-cards .card { transition: transform .15s ease, box-shadow .15s ease; }
+#device-cards .card:hover { transform: translateY(-2px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.1) !important; }
+
+/* Responsive: tablas en móvil */
+@media (max-width: 768px) {
+    .table th, .table td { white-space: nowrap; }
+}

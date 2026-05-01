@@ -1,0 +1,13 @@
+2026-04-29 15:09:12.134 [INF] ADMS TcpListener iniciado en 0.0.0.0:8080
+2026-04-29 15:09:25.547 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-04-29 15:09:35.619 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-04-29 15:09:45.576 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-04-29 15:09:47.920 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=ATTLOG body=42b
+2026-04-29 15:09:48.143 [INF] ATTLOG SN=NYU7253600053 — 1 registros guardados
+2026-04-29 15:09:55.643 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-04-29 15:09:56.160 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=ATTLOG body=41b
+2026-04-29 15:09:56.188 [INF] ATTLOG SN=NYU7253600053 — 1 registros guardados
+2026-04-29 15:10:05.703 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-04-29 15:10:16.574 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-04-29 15:10:26.613 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-04-29 15:10:36.560 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b

@@ -1,0 +1,477 @@
+@model List<SenseFace.Domain.Entities.Employee>
+@{ ViewData["Title"] = "Enrolamiento Biométrico"; }
+@Html.AntiForgeryToken()
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="mb-0"><i class="bi bi-fingerprint me-2 text-primary"></i>Enrolamiento Biométrico</h2>
+    <button class="btn btn-outline-secondary btn-sm" onclick="loadHistory()">
+        <i class="bi bi-clock-history me-1"></i>Ver historial
+    </button>
+</div>
+
+@if ((ViewBag.Devices as List<SenseFace.Domain.Entities.Device>)?.Count == 0)
+{
+    <div class="alert alert-warning d-flex align-items-center">
+        <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
+        <div>No hay dispositivos activos registrados. <a href="/Device">Registra uno primero.</a></div>
+    </div>
+}
+
+<!-- Layout principal: 80% empleados | 20% panel dispositivos -->
+<div class="row g-3 align-items-start">
+
+    <!-- ── Columna izquierda: tabla de empleados (80%) ───────────────────────── -->
+    <div class="col-lg-10">
+
+        <!-- Selector dispositivo de enrolamiento -->
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-body py-2">
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                    <label class="form-label fw-semibold mb-0 text-nowrap">
+                        <i class="bi bi-hdd-network me-1 text-primary"></i>Dispositivo de enrolamiento:
+                    </label>
+                    <select id="device-select" class="form-select form-select-sm" style="max-width:280px;">
+                        @foreach (var d in (ViewBag.Devices as List<SenseFace.Domain.Entities.Device> ?? new()))
+                        {
+                            <option value="@d.SerialNumber">@d.Name — @d.SerialNumber</option>
+                        }
+                    </select>
+                    <span class="text-muted small">
+                        <i class="bi bi-info-circle me-1"></i>El empleado debe estar físicamente en este equipo.
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de empleados -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" id="enroll-table">
+                        <thead class="table-dark">
+                            <tr>
+                                <th style="width:32px;">
+                                    <input type="checkbox" id="check-all" class="form-check-input" title="Seleccionar todos" />
+                                </th>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Departamento</th>
+                                <th>Biométricos</th>
+                                <th class="text-end">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var emp in Model)
+                            {
+                                <tr id="emp-row-@emp.Id">
+                                    <td>
+                                        <input type="checkbox" class="form-check-input emp-check"
+                                               data-emp-id="@emp.Id" />
+                                    </td>
+                                    <td><code>@emp.ZkUserId</code></td>
+                                    <td>@emp.Name</td>
+                                    <td>@(emp.Department ?? "-")</td>
+                                    <td id="bio-status-@emp.Id">
+                                        @if (emp.Biometrics.Count == 0)
+                                        {
+                                            <span class="badge bg-secondary-subtle text-secondary border">Sin datos</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success-subtle text-success border">
+                                                <i class="bi bi-check-circle me-1"></i>@emp.Biometrics.Count huella(s)
+                                            </span>
+                                        }
+                                    </td>
+                                    <td class="text-end text-nowrap">
+                                        <button class="btn btn-sm btn-primary me-1"
+                                                title="Añadir una nueva huella al empleado (incremental)"
+                                                onclick="startEnrollment(@emp.Id, '@Html.Raw(emp.Name.Replace("'", "\\'"))')">
+                                            <i class="bi bi-fingerprint me-1"></i>Agregar huella
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger"
+                                                onclick="deleteUser(@emp.Id, '@Html.Raw(emp.Name.Replace("'", "\\'"))')">
+                                            <i class="bi bi-trash me-1"></i>Eliminar
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /col izquierda -->
+
+    <!-- ── Columna derecha: panel de dispositivos destino (20%) ─────────────── -->
+    <div class="col-lg-2">
+
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-dark text-white py-2 px-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <span class="fw-semibold small">
+                        <i class="bi bi-share me-1"></i>Compartir con
+                    </span>
+                    <span id="share-count" class="badge bg-secondary">0</span>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <!-- Seleccionar todos / ninguno -->
+                <div class="px-3 py-2 border-bottom bg-light d-flex gap-2">
+                    <button class="btn btn-outline-secondary btn-xs py-0 px-2 small" onclick="toggleAllDevices(true)">
+                        Todos
+                    </button>
+                    <button class="btn btn-outline-secondary btn-xs py-0 px-2 small" onclick="toggleAllDevices(false)">
+                        Ninguno
+                    </button>
+                    <span id="dev-count-badge" class="badge bg-info text-dark ms-auto align-self-center" style="display:none">0</span>
+                </div>
+
+                <!-- Lista de dispositivos -->
+                <ul class="list-group list-group-flush" id="device-list">
+                    @foreach (var d in (ViewBag.Devices as List<SenseFace.Domain.Entities.Device> ?? new()))
+                    {
+                        <li class="list-group-item list-group-item-action px-3 py-2" onclick="toggleDevice('@d.SerialNumber')" style="cursor:pointer">
+                            <div class="d-flex align-items-center gap-2">
+                                <input class="form-check-input share-device-check flex-shrink-0 mt-0"
+                                       type="checkbox"
+                                       id="dev-@d.SerialNumber"
+                                       value="@d.SerialNumber"
+                                       onclick="event.stopPropagation()"
+                                       onchange="updateSharePanel()" />
+                                <div class="lh-sm">
+                                    <div class="fw-semibold small text-truncate" style="max-width:120px" title="@d.Name">@d.Name</div>
+                                    <code class="text-muted" style="font-size:.7rem">@d.SerialNumber</code>
+                                </div>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            </div>
+            <div class="card-footer p-2">
+                <button id="share-btn" class="btn btn-success btn-sm w-100" disabled onclick="shareSelected()">
+                    <i class="bi bi-send me-1"></i>Compartir
+                </button>
+                <div class="text-muted text-center mt-1" style="font-size:.7rem">
+                    DATA USER + templates
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /col derecha -->
+
+</div><!-- /row -->
+
+<!-- Modal de progreso de enrolamiento -->
+<div class="modal fade" id="enrollModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-fingerprint me-2 text-primary"></i>
+                    Agregando huella: <span id="enroll-name"></span>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="mb-4">
+                    <div class="d-flex align-items-center p-3 rounded border bg-light">
+                        <div id="step-icon-1" class="me-3">
+                            <i class="bi bi-fingerprint fs-3 text-primary"></i>
+                        </div>
+                        <div>
+                            <div class="fw-semibold">Coloca el dedo cuando el equipo te lo pida</div>
+                            <div class="text-muted small">Se está agregando una huella adicional. La pantalla del dispositivo te indicará cuándo presionar. El sistema verifica cada 20s (timeout 60s).</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="alert alert-info d-flex align-items-center" id="enroll-status-alert">
+                    <div class="spinner-border spinner-border-sm me-2 text-primary flex-shrink-0" id="enroll-spinner"></div>
+                    <span id="enroll-notes">Iniciando enrolamiento...</span>
+                </div>
+                <div class="progress" style="height: 8px;">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated"
+                         id="enroll-progress-bar" role="progressbar" style="width: 10%"></div>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-outline-danger btn-sm" id="enroll-cancel-btn" onclick="cancelEnrollment()">
+                    <i class="bi bi-x-circle me-1"></i>Cancelar
+                </button>
+                <button type="button" class="btn btn-success d-none" id="enroll-close-btn" data-bs-dismiss="modal" onclick="onEnrollClose()">
+                    <i class="bi bi-check-circle me-1"></i>Completado — Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal historial -->
+<div class="modal fade" id="historyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-clock-history me-2"></i>Historial de enrolamientos</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Empleado</th>
+                            <th>Dispositivo</th>
+                            <th>Estado</th>
+                            <th>Solicitado</th>
+                            <th>Completado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body"></tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+var enrollModal  = new bootstrap.Modal(document.getElementById('enrollModal'));
+var historyModal = new bootstrap.Modal(document.getElementById('historyModal'));
+var currentRequestId  = null;
+var currentEmployeeId = null;
+var enrollTimeoutId   = null;
+var ENROLL_TIMEOUT_MS = 60000;
+var token = $('input[name="__RequestVerificationToken"]').val();
+
+function clearEnrollTimeout() {
+    if (enrollTimeoutId) { clearTimeout(enrollTimeoutId); enrollTimeoutId = null; }
+}
+
+var enrollDt = $('#enroll-table').DataTable({
+    pageLength: 25,
+    language: { url: 'https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-ES.json' },
+    order: [[2, 'asc']],
+    columnDefs: [{ targets: [0, 5], orderable: false }]
+});
+
+window.sfHub.on('EnrollmentStatus', function (data) {
+    if (data.requestId !== currentRequestId) return;
+    updateEnrollmentUI(data.status, data.notes);
+});
+
+window.sfHub.on('BiometricsUpdated', function (data) {
+    var $cell = $('#bio-status-' + data.employeeId);
+    if (!$cell.length) return;
+    if (data.biometricsCount > 0) {
+        $cell.html('<span class="badge bg-success-subtle text-success border"><i class="bi bi-check-circle me-1"></i>' + data.biometricsCount + ' huella(s)</span>');
+    } else {
+        $cell.html('<span class="badge bg-secondary-subtle text-secondary border">Sin datos</span>');
+    }
+});
+
+// ── Panel de dispositivos ─────────────────────────────────────────────────────
+
+function toggleDevice(serial) {
+    var $chk = $('#dev-' + serial);
+    $chk.prop('checked', !$chk.prop('checked'));
+    updateSharePanel();
+}
+
+function toggleAllDevices(checked) {
+    $('.share-device-check').prop('checked', checked);
+    updateSharePanel();
+}
+
+function getSelectedDevices() {
+    return $('.share-device-check:checked').map(function () { return $(this).val(); }).get();
+}
+
+function getSelectedEmployeeIds() {
+    return $('.emp-check:checked').map(function () { return parseInt($(this).data('emp-id'), 10); }).get();
+}
+
+function updateSharePanel() {
+    var emps = getSelectedEmployeeIds();
+    var devs = getSelectedDevices();
+    $('#share-count').text(emps.length);
+    if (devs.length > 0) {
+        $('#dev-count-badge').text(devs.length + ' equipo' + (devs.length === 1 ? '' : 's')).show();
+    } else {
+        $('#dev-count-badge').hide();
+    }
+    // Resaltar filas seleccionadas
+    $('.share-device-check').each(function () {
+        $(this).closest('li').toggleClass('active list-group-item-primary', this.checked);
+    });
+    $('#share-btn').prop('disabled', emps.length === 0 || devs.length === 0);
+}
+
+$(document).on('change', '.emp-check', updateSharePanel);
+
+$('#check-all').on('change', function () {
+    $('#enroll-table tbody .emp-check').prop('checked', this.checked);
+    updateSharePanel();
+});
+
+// ── Compartir ─────────────────────────────────────────────────────────────────
+
+function shareSelected() {
+    var ids  = getSelectedEmployeeIds();
+    var devs = getSelectedDevices();
+    if (!ids.length || !devs.length) return;
+
+    $('#share-btn').prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Enviando...');
+
+    var promises = devs.map(function (serial) {
+        var fd = new FormData();
+        ids.forEach(function (id) { fd.append('employeeIds', id); });
+        fd.append('targetSerial', serial);
+        fd.append('__RequestVerificationToken', token);
+        return $.ajax({ url: '@Url.Action("Share","Enrollment")', type: 'POST', data: fd, processData: false, contentType: false })
+            .then(
+                function (res) { return { serial: serial, ok: true,  msg: res.message }; },
+                function (xhr) { return { serial: serial, ok: false, msg: xhr.responseJSON?.error || 'Error' }; }
+            );
+    });
+
+    $.when.apply($, promises).then(function () {
+        var results = promises.length === 1 ? [arguments[0]] : Array.from(arguments);
+        var ok   = results.filter(function (r) { return r.ok; });
+        var fail = results.filter(function (r) { return !r.ok; });
+        if (ok.length) sfToast('Compartido con ' + ok.length + ' dispositivo(s) correctamente.', 'success');
+        fail.forEach(function (r) { sfToast('Error en ' + r.serial + ': ' + r.msg, 'danger'); });
+        $('.emp-check, #check-all, .share-device-check').prop('checked', false);
+        updateSharePanel();
+    }).always(function () {
+        $('#share-btn').html('<i class="bi bi-send me-1"></i>Compartir');
+        updateSharePanel();
+    });
+}
+
+// ── Enrolamiento ─────────────────────────────────────────────────────────────
+
+function startEnrollment(empId, empName) {
+    var deviceSerial = $('#device-select').val();
+    if (!deviceSerial) { sfToast('Selecciona un dispositivo primero.', 'warning'); return; }
+
+    currentEmployeeId = empId;
+    currentRequestId  = null;
+
+    $('#enroll-name').text(empName);
+    $('#enroll-notes').text('Iniciando enrolamiento...');
+    $('#enroll-status-alert').removeClass('alert-success alert-danger').addClass('alert-info');
+    $('#enroll-spinner').removeClass('d-none');
+    $('#enroll-progress-bar').css('width', '10%').removeClass('bg-success bg-danger').addClass('progress-bar-animated');
+    $('#enroll-cancel-btn').removeClass('d-none');
+    $('#enroll-close-btn').addClass('d-none').removeClass('btn-secondary').addClass('btn-success')
+        .html('<i class="bi bi-check-circle me-1"></i>Completado — Cerrar');
+    $('#step-icon-1').html('<span class="badge rounded-pill bg-secondary fs-6 px-3">1</span>');
+
+    enrollModal.show();
+
+    $.ajax({
+        url: '@Url.Action("Start","Enrollment")',
+        type: 'POST',
+        data: { employeeId: empId, deviceSerial: deviceSerial, __RequestVerificationToken: token },
+        success: function (res) {
+            currentRequestId = res.requestId;
+            $('#enroll-notes').text('Solicitud creada. Coloca el dedo índice en el lector...');
+            $('#step-icon-1').html('<span class="badge rounded-pill bg-primary fs-6 px-3"><span class="spinner-grow spinner-grow-sm me-1"></span>1</span>');
+            $('#enroll-progress-bar').css('width', '40%');
+            clearEnrollTimeout();
+            enrollTimeoutId = setTimeout(function () {
+                if (currentRequestId !== null) {
+                    $.ajax({ url: '@Url.Action("Cancel","Enrollment")/' + currentRequestId, type: 'POST', data: { __RequestVerificationToken: token } });
+                    showEnrollError('Tiempo de espera agotado (60s). El dispositivo no respondió.');
+                }
+            }, ENROLL_TIMEOUT_MS);
+        },
+        error: function (xhr) {
+            showEnrollError(xhr.responseJSON?.error || 'No se pudo iniciar el enrolamiento.');
+        }
+    });
+}
+
+function updateEnrollmentUI(status, notes) {
+    $('#enroll-notes').text(notes);
+    if (status === 'Completed') {
+        clearEnrollTimeout();
+        $('#enroll-progress-bar').css('width', '100%').addClass('bg-success').removeClass('progress-bar-animated');
+        $('#step-icon-1').html('<span class="badge rounded-pill bg-success fs-6 px-3"><i class="bi bi-check-lg"></i></span>');
+        $('#enroll-status-alert').removeClass('alert-info').addClass('alert-success');
+        $('#enroll-spinner').addClass('d-none');
+        $('#enroll-cancel-btn').addClass('d-none');
+        $('#enroll-close-btn').removeClass('d-none');
+        sfToast('Enrolamiento completado.', 'success');
+    } else if (status === 'Failed' || status === 'Cancelled') {
+        clearEnrollTimeout();
+        showEnrollError(notes);
+    } else if (status === 'CommandSent') {
+        $('#enroll-progress-bar').css('width', '40%');
+    }
+}
+
+function showEnrollError(msg) {
+    $('#enroll-status-alert').removeClass('alert-info').addClass('alert-danger');
+    $('#enroll-spinner').addClass('d-none');
+    $('#enroll-notes').text(msg);
+    $('#enroll-progress-bar').addClass('bg-danger').removeClass('progress-bar-animated');
+    $('#enroll-cancel-btn').addClass('d-none');
+    $('#enroll-close-btn').removeClass('d-none btn-success').addClass('btn-secondary')
+        .html('<i class="bi bi-x-circle me-1"></i>Cerrar');
+}
+
+function cancelEnrollment() {
+    if (!currentRequestId || !confirm('¿Cancelar el enrolamiento en curso?')) return;
+    clearEnrollTimeout();
+    $.ajax({ url: '@Url.Action("Cancel","Enrollment")/' + currentRequestId, type: 'POST',
+             data: { __RequestVerificationToken: token }, complete: function () { enrollModal.hide(); } });
+}
+
+function onEnrollClose() { location.reload(); }
+
+// ── Eliminar usuario ──────────────────────────────────────────────────────────
+
+function deleteUser(empId, empName) {
+    if (!confirm('¿Eliminar a "' + empName + '"?\n\nEsto borrará el empleado del sistema y enviará el comando DATA DELETE userinfo al dispositivo.')) return;
+    sfShowProgress('Eliminando empleado...');
+    $.ajax({
+        url: '@Url.Action("DeleteUser","Enrollment")/' + empId,
+        type: 'POST',
+        data: { __RequestVerificationToken: token },
+        success: function () {
+            enrollDt.row($('#emp-row-' + empId)).remove().draw(false);
+            sfToast('Empleado eliminado correctamente.', 'success');
+        },
+        error: function (xhr) { sfToast(xhr.responseJSON?.error || 'Error al eliminar empleado.', 'danger'); },
+        complete: function () { sfHideProgress(); }
+    });
+}
+
+// ── Historial ─────────────────────────────────────────────────────────────────
+
+function loadHistory() {
+    $.getJSON('@Url.Action("History","Enrollment")', function (data) {
+        var statusMap = {
+            'Completed':        '<span class="badge bg-success">Completado</span>',
+            'Cancelled':        '<span class="badge bg-warning text-dark">Cancelado</span>',
+            'Failed':           '<span class="badge bg-danger">Fallido</span>',
+            'Pending':          '<span class="badge bg-secondary">Pendiente</span>',
+            'CommandSent':      '<span class="badge bg-info text-dark">En proceso</span>',
+            'WaitingBiometrics':'<span class="badge bg-primary">Esperando</span>'
+        };
+        var rows = data.map(function (r) {
+            var badge = statusMap[r.status] || '<span class="badge bg-secondary">' + r.status + '</span>';
+            return '<tr><td>' + r.employeeName + '</td><td><code>' + r.deviceSerial + '</code></td>' +
+                   '<td>' + badge + '</td>' +
+                   '<td>' + new Date(r.requestedAt).toLocaleString('es-DO') + '</td>' +
+                   '<td>' + (r.enrolledAt ? new Date(r.enrolledAt).toLocaleString('es-DO') : '-') + '</td></tr>';
+        });
+        $('#history-body').html(rows.length ? rows.join('') : '<tr><td colspan="5" class="text-center text-muted py-3">Sin registros</td></tr>');
+        historyModal.show();
+    });
+}
+</script>
+}

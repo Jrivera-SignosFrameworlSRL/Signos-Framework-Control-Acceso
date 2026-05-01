@@ -1,0 +1,160 @@
+@model DashboardViewModel
+@{ ViewData["Title"] = "Dashboard"; }
+
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <h2 class="mb-0"><i class="bi bi-speedometer2 me-2 text-primary"></i>Dashboard</h2>
+    <span class="text-muted small">
+        <i class="bi bi-clock me-1"></i>@DateTime.Now.ToString("dddd, dd MMMM yyyy HH:mm")
+    </span>
+</div>
+
+<!-- Tarjetas de resumen -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="rounded-circle bg-primary bg-opacity-10 p-3">
+                    <i class="bi bi-hdd-network fs-4 text-primary"></i>
+                </div>
+                <div>
+                    <div class="fs-2 fw-bold">@Model.ActiveDevices<span class="fs-6 fw-normal text-muted"> / @Model.TotalDevices</span></div>
+                    <div class="text-muted small">Dispositivos activos</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="rounded-circle bg-success bg-opacity-10 p-3">
+                    <i class="bi bi-people fs-4 text-success"></i>
+                </div>
+                <div>
+                    <div class="fs-2 fw-bold">@Model.TotalEmployees</div>
+                    <div class="text-muted small">Empleados activos</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="rounded-circle bg-warning bg-opacity-10 p-3">
+                    <i class="bi bi-calendar-check fs-4 text-warning"></i>
+                </div>
+                <div>
+                    <div class="fs-2 fw-bold" id="dash-today-count">@Model.AttendanceToday</div>
+                    <div class="text-muted small">Marcas hoy</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="rounded-circle bg-info bg-opacity-10 p-3">
+                    <i class="bi bi-arrow-repeat fs-4 text-info"></i>
+                </div>
+                <div>
+                    <div class="fs-6 fw-bold" id="dash-last-sync">
+                        @(Model.LastPunch.HasValue
+                            ? Model.LastPunch.Value.ToString("HH:mm:ss")
+                            : "Sin datos")
+                    </div>
+                    <div class="text-muted small">Última marca recibida</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Últimas marcas en tiempo real -->
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex align-items-center justify-content-between py-3">
+        <h5 class="mb-0"><i class="bi bi-activity me-2 text-danger"></i>Actividad reciente <span class="badge bg-danger ms-1" id="live-badge">EN VIVO</span></h5>
+        <a asp-controller="Attendance" asp-action="Index" class="btn btn-sm btn-outline-secondary">
+            Ver todo <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0" id="dash-table">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Empleado</th>
+                        <th>Hora</th>
+                        <th>Tipo</th>
+                        <th>Verificación</th>
+                        <th>Dispositivo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var log in Model.RecentLogs)
+                    {
+                        <tr>
+                            <td><code>@log.ZkUserId</code></td>
+                            <td>@(log.Employee?.Name ?? "<sin registrar>")</td>
+                            <td>@log.PunchTime.ToString("HH:mm:ss")</td>
+                            <td>
+                                @if (log.InOutStatus == InOutStatus.CheckIn)
+                                { <span class="badge bg-success-subtle text-success border border-success-subtle">Entrada</span> }
+                                else if (log.InOutStatus == InOutStatus.CheckOut)
+                                { <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Salida</span> }
+                                else
+                                { <span class="badge bg-secondary-subtle text-secondary border">@log.InOutStatus</span> }
+                            </td>
+                            <td><span class="badge bg-light text-dark border">@log.VerifyMode</span></td>
+                            <td>@(log.Device?.Name ?? "-")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (!Model.RecentLogs.Any())
+        {
+            <div class="text-center text-muted py-5">
+                <i class="bi bi-inbox fs-1"></i>
+                <p class="mt-2">Sin marcas hoy. Esperando datos del dispositivo...</p>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+<script>
+// Actualiza la tabla del dashboard en tiempo real vía SignalR
+window.sfHub.on("NewAttendance", function (log) {
+    var status = log.inOutStatus === "CheckIn"
+        ? '<span class="badge bg-success-subtle text-success border border-success-subtle">Entrada</span>'
+        : log.inOutStatus === "CheckOut"
+        ? '<span class="badge bg-danger-subtle text-danger border border-danger-subtle">Salida</span>'
+        : '<span class="badge bg-secondary-subtle text-secondary border">' + log.inOutStatus + '</span>';
+
+    var row = '<tr class="table-warning">' +
+        '<td><code>' + (log.zkUserId || '-') + '</code></td>' +
+        '<td>' + (log.employeeName || '<em class="text-muted">sin registrar</em>') + '</td>' +
+        '<td>' + new Date(log.punchTime).toLocaleTimeString('es-DO') + '</td>' +
+        '<td>' + status + '</td>' +
+        '<td><span class="badge bg-light text-dark border">' + log.verifyMode + '</span></td>' +
+        '<td>' + (log.deviceName || '-') + '</td>' +
+        '</tr>';
+
+    $('#dash-table tbody').prepend(row);
+    // Limitar a 10 filas en el dashboard
+    $('#dash-table tbody tr:gt(9)').remove();
+
+    // Actualizar contadores
+    var c = parseInt($('#dash-today-count').text()) || 0;
+    $('#dash-today-count').text(c + 1);
+    $('#dash-last-sync').text(new Date(log.receivedAt).toLocaleTimeString('es-DO'));
+
+    // Flash del badge LIVE
+    $('#live-badge').addClass('opacity-25');
+    setTimeout(function() { $('#live-badge').removeClass('opacity-25'); }, 300);
+
+    // Eliminar fila vacía si existía
+    $('#dash-table tbody .empty-row').remove();
+});
+</script>
+}

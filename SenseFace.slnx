@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="SenseFace.Domain\SenseFace.Domain.csproj" />
+  <Project Path="SenseFace.Infrastructure\SenseFace.Infrastructure.csproj" />
+  <Project Path="SenseFace.Services\SenseFace.Services.csproj" />
+  <Project Path="SenseFace.Api\SenseFace.Api.csproj" />
+  <Project Path="SenseFace.AdmsServer\SenseFace.AdmsServer.csproj" />
+  <Project Path="SenseFace.Host\SenseFace.Host.csproj" />
+  <Project Path="SenseFace.Web\SenseFace.Web.csproj" />
+  <Project Path="SenseFace.Tests\SenseFace.Tests.csproj" />
+</Solution>

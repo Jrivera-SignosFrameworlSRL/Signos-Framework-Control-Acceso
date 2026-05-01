@@ -1,0 +1,11 @@
+﻿========================================
+  SenseFace — DATA QUERY USERINFO
+========================================
+Fecha      : 2026-04-29 16:22:16
+Dispositivo: NYU7253600053
+Comando    : C:70:DATA QUERY USERINFO PIN=12
+Return     : 0 (OK)
+----------------------------------------
+(El dispositivo no devolvió datos — el registro puede no existir)
+
+========================================

@@ -1,0 +1,21 @@
+2026-04-29 15:09:11.725 [INF] Microsoft.EntityFrameworkCore.Migrations No migrations were applied. The database is already up to date.
+2026-04-29 15:09:11.835 [INF] SenseFace.Services.Enrollment.EnrollmentMonitor EnrollmentMonitor iniciado.
+2026-04-29 15:09:12.134 [INF] SenseFace.AdmsServer.AdmsHttpServer ADMS TcpListener iniciado en 0.0.0.0:8080
+2026-04-29 15:09:12.172 [INF] Microsoft.Hosting.Lifetime Now listening on: http://0.0.0.0:5000
+2026-04-29 15:09:12.172 [INF] Microsoft.Hosting.Lifetime Application started. Press Ctrl+C to shut down.
+2026-04-29 15:09:12.172 [INF] Microsoft.Hosting.Lifetime Hosting environment: Production
+2026-04-29 15:09:12.173 [INF] Microsoft.Hosting.Lifetime Content root path: C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Web
+2026-04-29 15:09:25.547 [DBG] SenseFace.AdmsServer.AdmsHttpServer ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-04-29 15:09:35.619 [DBG] SenseFace.AdmsServer.AdmsHttpServer ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-04-29 15:09:45.576 [DBG] SenseFace.AdmsServer.AdmsHttpServer ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-04-29 15:09:47.920 [DBG] SenseFace.AdmsServer.AdmsHttpServer ADMS POST /iclock/cdata SN=NYU7253600053 table=ATTLOG body=42b
+2026-04-29 15:09:48.143 [INF] SenseFace.Services.AttendanceService Attendance saved: ZkUser=12 At="2026-04-29T15:09:47.0000000"
+2026-04-29 15:09:48.143 [INF] SenseFace.AdmsServer.AdmsHttpServer ATTLOG SN=NYU7253600053 — 1 registros guardados
+2026-04-29 15:09:55.643 [DBG] SenseFace.AdmsServer.AdmsHttpServer ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-04-29 15:09:56.160 [DBG] SenseFace.AdmsServer.AdmsHttpServer ADMS POST /iclock/cdata SN=NYU7253600053 table=ATTLOG body=41b
+2026-04-29 15:09:56.188 [INF] SenseFace.Services.AttendanceService Attendance saved: ZkUser=2 At="2026-04-29T15:09:55.0000000"
+2026-04-29 15:09:56.188 [INF] SenseFace.AdmsServer.AdmsHttpServer ATTLOG SN=NYU7253600053 — 1 registros guardados
+2026-04-29 15:10:05.703 [DBG] SenseFace.AdmsServer.AdmsHttpServer ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-04-29 15:10:16.574 [DBG] SenseFace.AdmsServer.AdmsHttpServer ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-04-29 15:10:26.613 [DBG] SenseFace.AdmsServer.AdmsHttpServer ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-04-29 15:10:36.560 [DBG] SenseFace.AdmsServer.AdmsHttpServer ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b

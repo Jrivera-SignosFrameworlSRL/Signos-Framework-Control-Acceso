@@ -1,0 +1,19 @@
+﻿========================================
+  SenseFace 2A — DATA QUERY FINGERTMP
+========================================
+Fecha       : 2026-04-30 15:22:07
+Dispositivo : NYU7253600053
+Comando     : C:162:DATA QUERY FINGERTMP PIN=12	FID=1
+Return      : 0 (OK)
+----------------------------------------
+
+  [OPLOG]
+
+  [FP]
+    PIN       : 12
+    FID       : 1
+    Size      : 1324
+    Valid     : 1
+    TMP       : SqNTUzIxAAAD4OIECAUHCc7QAADr4G0BAABUgw0kj+ALAUVklwDlAUPEmQAvAUJQowA/4WBkxwAgAfYfzuAqATkf1QAiADDFygBEAbkg6wDT4F9kSQCoAO9kKuBiAQApXwC0AI+EjwAXAU1AZwAO4a9klwDdAPRkh+DGADhkmwCUAVeETABNAeJYlAC/4KVk3wD5AGoZ4eAzATYg4QCXAT/+CgA/Ae1elABp4BFkmgANAfRkYeDzAEdkuADSAazTyQADASYqegA+4UAhuQBMAXomoeBgAVMsLgAbAFuENgBLAeRkYgCM4CxkCQBkARoxC+CMAO1kdPuAFEJ64fd9AAkROATyFwMRioCXfNIhex/khBEP9AuQBqYaeIWiDKeGmHg6HYyCZQgOvjo0imqyzCejVR/HIGnDiHxHZz/rkQ/v6xgcVH4pcpxq9hua7I8AbQsWlaQSXAAmlOoV5AKFYAvnjX5KSvpMfp1Aiit82f50f40c3IcGCN7+ExGc6LrshYS36xonU2bY7LXkUwTSEsgS6HxlAq2LjHq2m5z3VYiRhNgKkmCwCT5s3QDXlAj06PwLtDsSZAbyByr4q/fno1r/oQBn9Y/9p8cGk4A//H4ntwsg6AEB7RucAwB+P9/ACeBePgn+O8HzFAPES/fA/cH+9MBDH1z+fA4AEZ/ww9M6OC4ZAAOj9MKrKv4w//5TnmfD6AFbcomCesoAYJMW//42//+ZwVn+AQNx7T3AODs2HcD/RVhbxDvAK/ABConnM//vMfykGAABfOtGOv78yfz/RkpzwTrAEOANje3A/i7vwP4fwMD9wYcHxauSyUdzCQCmkuhKwyBhEgAHl+sFLvwc///+//7/OsL8IQYAQ6SJwwbEY+cBS6Ye/P/wFwPkr94x/f3/Pv/9HcD/wMD+/jrA/h/+CABNu6JvxGn7AQOl4v47OP39Hi/AW8D8/zrB/B3+/v8WAAlq4v0e/vv//P3+O8H8IP///v/A/QT9DOBSwTT///0F/vyg/v1GEhAJ/OX8ZMPBiMbDxwDCXuYBhMo3YsLDAC4yYWr/CQAyHS36HUFUEBAAMyxrwGTFxcfIw2jDACg/XcBTBwAxJVD9psEJAJfgOgbBPdUEAJzgNMKQFAPg2+DB//79Pf7/Hvz//v/9wTr+/iENAF/1Rv/0wf7Y/ggAZfVAOys76hGKDFBbwDg+CvCRDDco//2CBxN+Din9Uv4H1ZkS1MH//3wIEEkZSh/BK/8DEMTnQMflEcwtNCcG1dEuyfsuBhCWMYYq/OMRwj43/QTVMVOQSwYQSVFtOsFcskMAC0MBAMULRrI=
+
+========================================

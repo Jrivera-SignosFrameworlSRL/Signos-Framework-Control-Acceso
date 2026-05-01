@@ -1,0 +1,35 @@
+﻿========================================
+  SenseFace 2A — DATA QUERY USERINFO
+========================================
+Fecha       : 2026-04-30 10:43:14
+Dispositivo : NYU7253600053
+Comando     : C:107:DATA QUERY USERINFO PIN=1
+Return      : 0 (OK)
+----------------------------------------
+
+  [USER]
+    PIN       : 1
+    Name      : Juan Lopez
+    Pri       : 0
+    Passwd    : 
+    Card      : 
+    Grp       : 1
+    TZ        : 0000000100000000
+    Verify    : -1
+    ViceCard  : 
+    Expires   : 0
+    StartDatetime: 0
+    EndDatetime: 0
+
+  [FP]
+    PIN       : 1
+    FID       : 0
+    Size      : 1184
+    Valid     : 1
+    PIN       : 1
+    FID       : 6
+    Size      : 1228
+    Valid     : 1
+    TMP       : SttTUzIxAAADmJ8ECAUHCc7QAADrmG0BAAA3g0UlgJgDATlkTwAcAE/8WQBDATJk6gDNmNVkIQAwAQQiJphAATdiegBcAHL80wApAaowyABLmToWGgBlAYkm2Jg7AbMp3wCfAaW4iABMAAssiwAHmcpkigDQALRkr5j0AChkcgB3APn8EwATAT4tXgBemR1kCQAzAXISM5hkAT0+3ADpATWDPACIAOw9ngB+mG0qOwBhAKNGj5j5ADBkegABAAj8KgDpAEpknwBXmblkkQCwAEVkHJhLAbw1GQCJAUOG3gALARwi0QBWmbQf2ABFAWNH15haAZgukQCeAITQJQs+Ew/JB3mlnneDiXzT/Xb19he7idsL9Yz4DgafoX+t+AF4mHsxaK8H4HcF+cgHV2dwiEmB5ZjwEvaWGQ+RfHkJnROOmpf0oYTXo3qfdRtTg7eVqWkf8LXi1/jO8/u5cPFWE4d8cnyOiN70ZB5We+tnAX0A+vHgxPLugNqIEY+OHJCShoBWimZ/hRg3/7ILWn7//xDHsftOCBLC4BGSBVuM/XsmApeDhhA7f1uCZnS7iKGIOX6chyUI8YaXF80HtnSq6G5oo+94fK34pPfIAiKK5fex9rLlYHxkh0obf5b/bdogKZkAuRfRBwBBS4UYdgcAkFiMSXcPmI5ehsL/lgfAwfgFAJdeDDTBADn9Y2AKAGF7Mf4w2MELAFqBbQSMw+j+EgDJj6BGi8IRlYUJAHiYv8PAGWUKAICaBvRMVYsBeJ10w4sHbl9YgWwQAL14U4ByWoXD/oMDAFSuilwIAJm0F/4FSlecAWy4ZMLB3QDSNqPBeIiWwAbAwFjBbcDBwAzFfsFl+v3/U8D/nAsD58kM/v7//5ZUCJh2yWedwf8BwMJaFgDUvKBnBYjCXMCAgEN7EcUyzk5O//7+/f/sPsKXAYjRfcbDBIyDWMN9DABM25XBc1l6lwwAUtyJgW30wwYAJ+1MBP/AWQQALe1GUs4Aj3cb/UL/g8DUAKpppcHExsTFBZLCWYXBHQDl8Vv/Yf/DwsSXwMIFfsLygsMJAH/zlsPA5IIFALD2JIkIAzP4KVbAwMDPAI9nMGJ3jwkAV/8qZ8FxeBEQTsfJ/Nn8/vz9/ESRChMZBEOTwsDCtgsTHwQ6i2+QBdUPF9vDbgUQFBT/SQaIAi03wDoE1VtHqIUXENZFooNkw1vEyKPCf4k6UkGYCkMBAAALgFI=
+
+========================================
