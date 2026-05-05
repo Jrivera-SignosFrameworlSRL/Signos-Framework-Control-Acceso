@@ -3,6 +3,7 @@ C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.AdmsServer\obj\Debug\net
 C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.AdmsServer\obj\Debug\net8.0\SenseFace.AdmsServer.AssemblyInfoInputs.cache
 C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.AdmsServer\obj\Debug\net8.0\SenseFace.AdmsServer.AssemblyInfo.cs
 C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.AdmsServer\obj\Debug\net8.0\SenseFace.AdmsServer.csproj.CoreCompileInputs.cache
+C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.AdmsServer\obj\Debug\net8.0\SenseFace.AdmsServer.sourcelink.json
 C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.AdmsServer\bin\Debug\net8.0\SenseFace.AdmsServer.deps.json
 C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.AdmsServer\bin\Debug\net8.0\SenseFace.AdmsServer.dll
 C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.AdmsServer\bin\Debug\net8.0\SenseFace.AdmsServer.pdb

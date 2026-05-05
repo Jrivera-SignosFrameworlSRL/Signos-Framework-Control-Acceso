@@ -6,6 +6,5 @@ public record AttLogDto(
     string? EmployeeName,
     DateTime PunchTime,
     string VerifyMode,
-    string InOutStatus,
     string? DeviceName,
     DateTime ReceivedAt);

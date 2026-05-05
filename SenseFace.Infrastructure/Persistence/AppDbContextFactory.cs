@@ -9,7 +9,7 @@ public sealed class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbConte
     public AppDbContext CreateDbContext(string[] args)
     {
         var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseSqlServer("Server=localhost;Database=SenseFaceDB2;User Id=sa;Password=12345678;TrustServerCertificate=True;")
+            .UseSqlServer("Server=localhost;Database=SignosControlAsistencia;User Id=sa;Password=12345678;TrustServerCertificate=True;")
             .Options;
         return new AppDbContext(options);
     }

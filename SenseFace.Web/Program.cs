@@ -36,7 +36,7 @@ builder.Host.UseSerilog((ctx, lc) =>
 });
 
 var connStr = builder.Configuration.GetConnectionString("Default")
-    ?? "Server=localhost;Database=SenseFaceDB2;User Id=sa;Password=12345678;TrustServerCertificate=True;";
+    ?? "Server=localhost;Database=SignosControlAsistencia;User Id=sa;Password=12345678;TrustServerCertificate=True;";
 
 builder.Services
     .AddInfrastructure(connStr)
@@ -61,4 +61,4 @@ app.UseRouting();
 app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
 app.MapHub<AttendanceHub>("/hubs/attendance");
 
-app.Run("http://0.0.0.0:5000");
+app.Run("http://0.0.0.0:5085");

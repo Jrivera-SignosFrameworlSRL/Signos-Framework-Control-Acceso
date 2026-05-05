@@ -4152,8 +4152,8 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Domain\\SenseFace.Domain.csproj": {
-              "projectPath": "C:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Domain\\SenseFace.Domain.csproj"
+            "c:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Domain\\SenseFace.Domain.csproj": {
+              "projectPath": "c:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Domain\\SenseFace.Domain.csproj"
             }
           }
         }

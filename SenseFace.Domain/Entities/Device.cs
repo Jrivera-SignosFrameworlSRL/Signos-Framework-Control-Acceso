@@ -10,7 +10,9 @@ public class Device
     public int Port { get; set; } = 4370;
     public string SerialNumber { get; set; } = string.Empty;
     public bool IsActive { get; set; } = true;
+    public bool IsEnrolmentMaster { get; set; } = false;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public ICollection<AttendanceLog> AttendanceLogs { get; set; } = [];
+    public ICollection<EmployeeDevice> Employees { get; set; } = [];
 }

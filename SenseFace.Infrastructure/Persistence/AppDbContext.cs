@@ -11,6 +11,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<AttendanceLog>      AttendanceLogs      => Set<AttendanceLog>();
     public DbSet<EnrollmentRequest>  EnrollmentRequests  => Set<EnrollmentRequest>();
     public DbSet<DeviceCommandQueue> DeviceCommandQueue  => Set<DeviceCommandQueue>();
+    public DbSet<EmployeeDevice>     EmployeeDevices     => Set<EmployeeDevice>();
 
     protected override void OnModelCreating(ModelBuilder mb)
     {
@@ -78,6 +79,21 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.CommandType).HasMaxLength(50);
             // Payload puede contener template Base64 grande
             e.Property(x => x.Payload).HasColumnType("nvarchar(max)");
+        });
+
+        mb.Entity<EmployeeDevice>(e =>
+        {
+            e.HasKey(x => x.Id);
+            e.HasIndex(x => new { x.EmployeeId, x.DeviceId }).IsUnique();
+            e.HasOne(x => x.Employee)
+             .WithMany(x => x.Devices)
+             .HasForeignKey(x => x.EmployeeId)
+             .OnDelete(DeleteBehavior.Cascade);
+            e.HasOne(x => x.Device)
+             .WithMany(x => x.Employees)
+             .HasForeignKey(x => x.DeviceId)
+             .OnDelete(DeleteBehavior.Cascade);
+            e.Property(x => x.LinkSource).HasMaxLength(20);
         });
     }
 }

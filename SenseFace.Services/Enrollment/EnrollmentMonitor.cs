@@ -125,13 +125,14 @@ public sealed class EnrollmentMonitor(
                 req.Notes      = "Enrolamiento completado. Huella registrada correctamente.";
                 await db.SaveChangesAsync(ct);
 
+                // Registrar vínculo empleado ↔ dispositivo
+                await service.UpsertEmployeeDeviceAsync(req.EmployeeId, req.DeviceSerial, "Enrollment", ct);
+
                 logger.LogInformation("Enrolamiento {Id} completado: PIN={ZkId} (huellas {Old}→{New})",
                     req.Id, req.Employee.ZkUserId, state.InitialBioCount, currentCount);
 
                 await notifier.NotifyStatusAsync(req.Id, req.Status.ToString(), req.Notes!, ct);
                 _tracking.TryRemove(req.Id, out _);
-
-                _ = Task.Run(() => ReplicateAsync(req.EmployeeId, req.DeviceSerial, ct), ct);
                 continue;
             }
 
@@ -179,19 +180,4 @@ public sealed class EnrollmentMonitor(
         }
     }
 
-    /// <summary>Replica al resto de dispositivos en background.</summary>
-    private async Task ReplicateAsync(int employeeId, string sourceSerial, CancellationToken ct)
-    {
-        try
-        {
-            await using var scope = scopeFactory.CreateAsyncScope();
-            var service = scope.ServiceProvider.GetRequiredService<EnrollmentService>();
-            await service.ReplicateToAllDevicesAsync(employeeId, sourceSerial, ct);
-        }
-        catch (Exception ex)
-        {
-            logger.LogError(ex, "Error replicando empleado {EmpId} desde SN={SN}",
-                employeeId, sourceSerial);
-        }
-    }
 }

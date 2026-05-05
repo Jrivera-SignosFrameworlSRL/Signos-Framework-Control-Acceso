@@ -1,0 +1,17 @@
+﻿========================================
+  SenseFace 2A — DATA QUERY FINGERTMP
+========================================
+Fecha       : 2026-05-01 17:10:28
+Dispositivo : NYU7253600053
+Comando     : C:123:DATA QUERY FINGERTMP PIN=2001675	FID=1
+Return      : 0 (OK)
+----------------------------------------
+
+  [FP]
+    PIN       : 2001675
+    FID       : 1
+    Size      : 932
+    Valid     : 1
+    TMP       : S/lTUzIxAAACur0ECAUHCc7QAADqum0BAABHgmcXlboOATdkqQDXAbitjgDvAKpkfAARu8YGxQAQAf4TN7olAU1ksACbAce1IADXAHdksAAOuzlkbAD4AGlkqroBATk6lQCLAb6sXwDeACxkBgBWu0wIzQBZAQ0OF7rcAP9kpADaAbu0ngA2AT8XagADu7IITQAMAfxksLpQAb0SZACjAUiOQQDQACJklH1vOywCFQDJ9ECB8MoPdE4BsI/4DGevvXfdi8WD0xUlrRqjgAupeXD/esEDVA9P+Y6LASQoBHaCgMoFiYqHO6gGlX/JAx/4gDrnDKf0SId4kKMzTX9FDzEHtYt0ZYLXmQBthdR+CzCQh2qEVH7Y+ftXq+0yjUoCzfvPytD3J5IfD/aH1BZz+NYn+feCICW7AIUSowUAkmwNejcJADxuDAQ1/fwKADh2CT39wD22ATB+BkHAOkBWtwErhglHQDpD/LUBG40JaP/wOEWoARGYAP9P6jXCgl0NABGfADrBKPz/XQ8AEKg4OP+COcL9/xMAzrL1RP7//Tg2/zr//8wVAAm5/Tw6/kJEwUBWPQgAxsL1if4pBQA7zlaXDLpC0BopPFeADAL61SD///49g/8MuinZEypBwDv//YsQAAPR9/47I/1E/v/AMEIOxRnivPz9I//A/jr9OrUBBPDp+v45/f56/MD//f/9BQ4StWfrwsLAw1bCxnmzBxCrADQ4/8F6/wQQHQhrUggS9ww3/0AqCNVzDYDBT20IEHnKN8LuWwwQAQXpOPn+Qfz8///9wMYQl6g7wAMQmxL0/weqwBQ9wEcG1bgVh8HBIAcQNe1M/In/AxCrPEAHBBIhPEBaBBCg+Dc3uREBM9rBBNUbGew2BBDdRlM6xQeqBUPkwcLDwxArrEL9/TdSQsULQbsBAAtFUgA=
+
+========================================

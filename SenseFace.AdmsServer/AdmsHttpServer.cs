@@ -29,7 +29,7 @@ public sealed class AdmsHttpServer : IDisposable
     // Buffer que acumula líneas OPERLOG mientras hay un DATA QUERY activo, por SN
     private readonly System.Collections.Concurrent.ConcurrentDictionary<string, List<string>> _queryBuffer = new();
 
-    public AdmsHttpServer(IServiceScopeFactory scopeFactory, ILogger<AdmsHttpServer> logger, int port = 8080)
+    public AdmsHttpServer(IServiceScopeFactory scopeFactory, ILogger<AdmsHttpServer> logger, int port = 8085)
     {
         _scopeFactory = scopeFactory;
         _logger = logger;

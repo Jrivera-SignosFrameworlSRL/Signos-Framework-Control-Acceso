@@ -16,4 +16,5 @@ public class Employee
 
     public ICollection<Biometric> Biometrics { get; set; } = [];
     public ICollection<AttendanceLog> AttendanceLogs { get; set; } = [];
+    public ICollection<EmployeeDevice> Devices { get; set; } = [];
 }

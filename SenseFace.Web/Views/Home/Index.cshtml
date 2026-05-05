@@ -84,7 +84,6 @@
                         <th>ID</th>
                         <th>Empleado</th>
                         <th>Hora</th>
-                        <th>Tipo</th>
                         <th>Verificación</th>
                         <th>Dispositivo</th>
                     </tr>
@@ -96,14 +95,6 @@
                             <td><code>@log.ZkUserId</code></td>
                             <td>@(log.Employee?.Name ?? "<sin registrar>")</td>
                             <td>@log.PunchTime.ToString("HH:mm:ss")</td>
-                            <td>
-                                @if (log.InOutStatus == InOutStatus.CheckIn)
-                                { <span class="badge bg-success-subtle text-success border border-success-subtle">Entrada</span> }
-                                else if (log.InOutStatus == InOutStatus.CheckOut)
-                                { <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Salida</span> }
-                                else
-                                { <span class="badge bg-secondary-subtle text-secondary border">@log.InOutStatus</span> }
-                            </td>
                             <td><span class="badge bg-light text-dark border">@log.VerifyMode</span></td>
                             <td>@(log.Device?.Name ?? "-")</td>
                         </tr>
@@ -125,17 +116,10 @@
 <script>
 // Actualiza la tabla del dashboard en tiempo real vía SignalR
 window.sfHub.on("NewAttendance", function (log) {
-    var status = log.inOutStatus === "CheckIn"
-        ? '<span class="badge bg-success-subtle text-success border border-success-subtle">Entrada</span>'
-        : log.inOutStatus === "CheckOut"
-        ? '<span class="badge bg-danger-subtle text-danger border border-danger-subtle">Salida</span>'
-        : '<span class="badge bg-secondary-subtle text-secondary border">' + log.inOutStatus + '</span>';
-
     var row = '<tr class="table-warning">' +
         '<td><code>' + (log.zkUserId || '-') + '</code></td>' +
         '<td>' + (log.employeeName || '<em class="text-muted">sin registrar</em>') + '</td>' +
         '<td>' + new Date(log.punchTime).toLocaleTimeString('es-DO') + '</td>' +
-        '<td>' + status + '</td>' +
         '<td><span class="badge bg-light text-dark border">' + log.verifyMode + '</span></td>' +
         '<td>' + (log.deviceName || '-') + '</td>' +
         '</tr>';

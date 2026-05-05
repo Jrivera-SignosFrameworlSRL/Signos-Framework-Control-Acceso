@@ -3,7 +3,7 @@
 
 <div class="d-flex align-items-center justify-content-between mb-4">
     <h2 class="mb-0"><i class="bi bi-hdd-network me-2 text-primary"></i>Dispositivos</h2>
-    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#devModal">
+    <button class="btn btn-primary" onclick="openCreateDevice()">
         <i class="bi bi-plus-lg me-1"></i>Registrar dispositivo
     </button>
 </div>
@@ -21,7 +21,15 @@
                                 <i class="bi bi-fingerprint fs-5 @(dev.IsActive ? "text-success" : "text-secondary")"></i>
                             </div>
                             <div>
-                                <div class="fw-semibold">@dev.Name</div>
+                                <div class="fw-semibold d-flex align-items-center gap-2">
+                                    @dev.Name
+                                    @if (dev.IsEnrolmentMaster)
+                                    {
+                                        <span class="badge bg-primary" title="Dispositivo maestro de enrolamiento">
+                                            <i class="bi bi-star-fill me-1"></i>Maestro
+                                        </span>
+                                    }
+                                </div>
                                 <div class="text-muted small">SN: @dev.SerialNumber</div>
                             </div>
                         </div>
@@ -33,7 +41,7 @@
                     <div class="small text-muted mb-3">
                         <i class="bi bi-wifi me-1"></i>@dev.IpAddress : @dev.Port
                     </div>
-                    <div class="d-flex gap-2">
+                    <div class="d-flex gap-2 flex-wrap">
                         <form asp-action="Toggle" asp-controller="Device" asp-route-id="@dev.Id"
                               class="dev-toggle-form" data-id="@dev.Id">
                             @Html.AntiForgeryToken()
@@ -42,6 +50,26 @@
                                 @(dev.IsActive ? "Desactivar" : "Activar")
                             </button>
                         </form>
+                        @if (!dev.IsEnrolmentMaster)
+                        {
+                            <form asp-action="SetMaster" asp-controller="Device" asp-route-id="@dev.Id"
+                                  class="dev-master-form" data-name="@dev.Name">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-primary"
+                                        title="Marcar como dispositivo maestro de enrolamiento">
+                                    <i class="bi bi-star me-1"></i>Maestro
+                                </button>
+                            </form>
+                        }
+                        <button type="button" class="btn btn-sm btn-outline-secondary"
+                                onclick="openEditDevice(@dev.Id)" title="Editar dispositivo">
+                            <i class="bi bi-pencil me-1"></i>Editar
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-danger"
+                                onclick="deleteDevice(@dev.Id, '@Html.Raw(dev.Name.Replace("'", "\\'"))')"
+                                title="Eliminar dispositivo">
+                            <i class="bi bi-trash me-1"></i>Eliminar
+                        </button>
                     </div>
                 </div>
             </div>
@@ -62,11 +90,12 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="devModalLabel"><i class="bi bi-plus-lg me-2"></i>Registrar dispositivo</h5>
+                <h5 class="modal-title" id="devModalLabel"><i class="bi bi-plus-lg me-2"></i><span id="dev-modal-title">Registrar dispositivo</span></h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <form id="dev-form" novalidate>
                 @Html.AntiForgeryToken()
+                <input type="hidden" id="dev-id" value="" />
                 <div class="modal-body">
                     <div id="dev-alert" class="alert d-none"></div>
                     <div class="mb-3">
@@ -104,7 +133,7 @@
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-primary" id="dev-save-btn">
                         <span class="spinner-border spinner-border-sm d-none me-1" id="dev-spinner"></span>
-                        Registrar
+                        <span id="dev-save-label">Registrar</span>
                     </button>
                 </div>
             </form>
@@ -128,6 +157,36 @@
 <script>
 var devModal = new bootstrap.Modal(document.getElementById('devModal'));
 
+function resetDevForm() {
+    var f = document.getElementById('dev-form');
+    f.reset();
+    $(f).removeClass('was-validated');
+    $('#dev-id').val('');
+    $('#dev-port').val('4370');
+    $('#dev-alert').addClass('d-none').removeClass('alert-danger alert-success').text('');
+}
+
+function openCreateDevice() {
+    resetDevForm();
+    $('#dev-modal-title').text('Registrar dispositivo');
+    $('#dev-save-label').text('Registrar');
+    devModal.show();
+}
+
+function openEditDevice(id) {
+    resetDevForm();
+    $('#dev-modal-title').text('Editar dispositivo');
+    $('#dev-save-label').text('Guardar cambios');
+    $.getJSON('@Url.Action("Get","Device")/' + id, function (d) {
+        $('#dev-id').val(d.id);
+        $('#dev-name').val(d.name);
+        $('#dev-ip').val(d.ipAddress);
+        $('#dev-port').val(d.port);
+        $('#dev-sn').val(d.serialNumber);
+        devModal.show();
+    }).fail(function () { sfToast('No se pudo cargar el dispositivo.', 'danger'); });
+}
+
 $('#dev-form').on('submit', function (e) {
     e.preventDefault();
     if (!this.checkValidity()) { $(this).addClass('was-validated'); return; }
@@ -135,8 +194,13 @@ $('#dev-form').on('submit', function (e) {
     $('#dev-spinner').removeClass('d-none');
     $('#dev-save-btn').prop('disabled', true);
 
+    var id  = $('#dev-id').val();
+    var url = id
+        ? '@Url.Action("Update","Device")/' + id
+        : '@Url.Action("Create","Device")';
+
     $.ajax({
-        url: '@Url.Action("Create","Device")',
+        url: url,
         type: 'POST',
         data: $(this).serialize(),
         success: function () {
@@ -144,7 +208,7 @@ $('#dev-form').on('submit', function (e) {
             location.reload();
         },
         error: function (xhr) {
-            var msg = xhr.responseJSON?.error || 'Error al registrar.';
+            var msg = xhr.responseJSON?.error || 'Error al guardar.';
             $('#dev-alert').removeClass('d-none').addClass('alert-danger').text(msg);
         },
         complete: function () {
@@ -154,13 +218,43 @@ $('#dev-form').on('submit', function (e) {
     });
 });
 
+function deleteDevice(id, name) {
+    if (!confirm('¿Eliminar el dispositivo "' + name + '"?\n\nEsto no borra las marcaciones históricas, pero sí los comandos en cola para este equipo.')) return;
+    sfShowProgress('Eliminando dispositivo...');
+    $.ajax({
+        url: '@Url.Action("Delete","Device")/' + id,
+        type: 'POST',
+        data: { __RequestVerificationToken: $('input[name=__RequestVerificationToken]').val() },
+        success: function (r) {
+            sfToast(r.message || 'Dispositivo eliminado.', 'success');
+            location.reload();
+        },
+        error: function (xhr) {
+            sfToast(xhr.responseJSON?.error || 'Error al eliminar.', 'danger');
+        },
+        complete: function () { sfHideProgress(); }
+    });
+}
+
 // Toggle activo/inactivo vía AJAX
 $('.dev-toggle-form').on('submit', function (e) {
     e.preventDefault();
-    var id  = $(this).data('id');
     var frm = this;
     sfShowProgress('Actualizando dispositivo...');
     $.post($(frm).attr('action'), $(frm).serialize())
+        .always(function () { sfHideProgress(); location.reload(); });
+});
+
+// Marcar como dispositivo maestro de enrolamiento
+$('.dev-master-form').on('submit', function (e) {
+    e.preventDefault();
+    var name = $(this).data('name');
+    if (!confirm('¿Marcar "' + name + '" como dispositivo maestro de enrolamiento?\n\nEste será el dispositivo preseleccionado al agregar huellas.')) return;
+    var frm = this;
+    sfShowProgress('Actualizando...');
+    $.post($(frm).attr('action'), $(frm).serialize())
+        .done(function (r) { sfToast('"' + r.name + '" marcado como maestro.', 'success'); })
+        .fail(function ()  { sfToast('Error al actualizar.', 'danger'); })
         .always(function () { sfHideProgress(); location.reload(); });
 });
 </script>

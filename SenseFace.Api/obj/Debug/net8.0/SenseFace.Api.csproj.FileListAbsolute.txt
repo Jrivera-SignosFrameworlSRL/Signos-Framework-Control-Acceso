@@ -84,3 +84,4 @@ C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Api\obj\Debug\net8.0\Sen
 C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Api\obj\Debug\net8.0\ref\SenseFace.Api.dll
 C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Api\bin\Debug\net8.0\Microsoft.Extensions.Diagnostics.Abstractions.dll
 C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Api\bin\Debug\net8.0\Microsoft.Extensions.Hosting.Abstractions.dll
+C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Api\obj\Debug\net8.0\SenseFace.Api.sourcelink.json

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "t7n5WDbFNJw=",
+  "dgSpecHash": "ly887P88Hh4=",
   "success": true,
-  "projectFilePath": "C:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Services\\SenseFace.Services.csproj",
+  "projectFilePath": "c:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Services\\SenseFace.Services.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\admin\\.nuget\\packages\\azure.core\\1.35.0\\azure.core.1.35.0.nupkg.sha512",
     "C:\\Users\\admin\\.nuget\\packages\\azure.identity\\1.10.3\\azure.identity.1.10.3.nupkg.sha512",

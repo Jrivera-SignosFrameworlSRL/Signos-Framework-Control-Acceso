@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Domain\\SenseFace.Domain.csproj": {}
+    "c:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Domain\\SenseFace.Domain.csproj": {}
   },
   "projects": {
-    "C:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Domain\\SenseFace.Domain.csproj": {
+    "c:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Domain\\SenseFace.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Domain\\SenseFace.Domain.csproj",
+        "projectUniqueName": "c:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Domain\\SenseFace.Domain.csproj",
         "projectName": "SenseFace.Domain",
-        "projectPath": "C:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Domain\\SenseFace.Domain.csproj",
+        "projectPath": "c:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Domain\\SenseFace.Domain.csproj",
         "packagesPath": "C:\\Users\\admin\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Domain\\obj\\",
+        "outputPath": "c:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

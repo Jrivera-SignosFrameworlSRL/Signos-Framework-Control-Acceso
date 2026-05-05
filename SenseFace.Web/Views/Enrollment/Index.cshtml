@@ -23,25 +23,45 @@
     <!-- ── Columna izquierda: tabla de empleados (80%) ───────────────────────── -->
     <div class="col-lg-10">
 
-        <!-- Selector dispositivo de enrolamiento -->
-        <div class="card border-0 shadow-sm mb-3">
-            <div class="card-body py-2">
-                <div class="d-flex align-items-center gap-3 flex-wrap">
-                    <label class="form-label fw-semibold mb-0 text-nowrap">
-                        <i class="bi bi-hdd-network me-1 text-primary"></i>Dispositivo de enrolamiento:
-                    </label>
-                    <select id="device-select" class="form-select form-select-sm" style="max-width:280px;">
-                        @foreach (var d in (ViewBag.Devices as List<SenseFace.Domain.Entities.Device> ?? new()))
-                        {
-                            <option value="@d.SerialNumber">@d.Name — @d.SerialNumber</option>
-                        }
-                    </select>
-                    <span class="text-muted small">
-                        <i class="bi bi-info-circle me-1"></i>El empleado debe estar físicamente en este equipo.
-                    </span>
+        <!-- Panel dispositivo maestro (solo lectura) -->
+        @{
+            var masterSerial = (string)(ViewBag.MasterSerial ?? "");
+            var masterDevice = (ViewBag.Devices as List<SenseFace.Domain.Entities.Device>)
+                                   ?.FirstOrDefault(d => d.SerialNumber == masterSerial);
+        }
+        @if (masterDevice is null)
+        {
+            <div class="alert alert-warning d-flex align-items-center mb-3">
+                <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
+                <div>No hay un dispositivo maestro configurado. <a href="/Device">Configura uno en Dispositivos.</a></div>
+            </div>
+        }
+        else
+        {
+            <div class="card border-0 shadow-sm mb-3 border-start border-primary border-3">
+                <div class="card-body py-2">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="rounded-circle bg-primary bg-opacity-10 p-2">
+                            <i class="bi bi-fingerprint fs-5 text-primary"></i>
+                        </div>
+                        <div>
+                            <div class="fw-semibold">
+                                <i class="bi bi-star-fill text-warning me-1"></i>@masterDevice.Name
+                                <span class="badge bg-primary ms-1">Maestro</span>
+                            </div>
+                            <div class="text-muted small">
+                                <code>@masterDevice.SerialNumber</code>
+                                &nbsp;·&nbsp;
+                                <i class="bi bi-wifi me-1"></i>@masterDevice.IpAddress:@masterDevice.Port
+                            </div>
+                        </div>
+                        <span class="ms-auto text-muted small">
+                            <i class="bi bi-info-circle me-1"></i>El empleado debe estar en este equipo.
+                        </span>
+                    </div>
                 </div>
             </div>
-        </div>
+        }
 
         <!-- Tabla de empleados -->
         <div class="card border-0 shadow-sm">
@@ -57,6 +77,7 @@
                                 <th>Nombre</th>
                                 <th>Departamento</th>
                                 <th>Biométricos</th>
+                                <th>Dispositivos</th>
                                 <th class="text-end">Acciones</th>
                             </tr>
                         </thead>
@@ -83,10 +104,33 @@
                                             </span>
                                         }
                                     </td>
+                                    <td>
+                                        @if (!emp.Devices.Any())
+                                        {
+                                            <span class="text-muted small fst-italic">Sin equipos</span>
+                                        }
+                                        else
+                                        {
+                                            foreach (var ed in emp.Devices.OrderBy(x => x.Device.Name))
+                                            {
+                                                <span class="badge bg-light text-dark border me-1 mb-1 d-inline-flex align-items-center gap-1">
+                                                    <i class="bi bi-hdd-network text-primary" style="font-size:.65rem"></i>
+                                                    @ed.Device.Name
+                                                    <button type="button"
+                                                            class="btn-close ms-1"
+                                                            style="font-size:.5rem"
+                                                            title="Quitar de @ed.Device.Name"
+                                                            onclick="removeFromDevice(@emp.Id, @ed.Device.Id, '@Html.Raw(ed.Device.Name.Replace("'", "\\'"))', '@Html.Raw(emp.Name.Replace("'", "\\'"))')">
+                                                    </button>
+                                                </span>
+                                            }
+                                        }
+                                    </td>
                                     <td class="text-end text-nowrap">
                                         <button class="btn btn-sm btn-primary me-1"
                                                 title="Añadir una nueva huella al empleado (incremental)"
-                                                onclick="startEnrollment(@emp.Id, '@Html.Raw(emp.Name.Replace("'", "\\'"))')">
+                                                onclick="startEnrollment(@emp.Id, '@Html.Raw(emp.Name.Replace("'", "\\'"))')"
+                                                @(string.IsNullOrEmpty((string)(ViewBag.MasterSerial ?? "")) ? "disabled" : "")>
                                             <i class="bi bi-fingerprint me-1"></i>Agregar huella
                                         </button>
                                         <button class="btn btn-sm btn-outline-danger"
@@ -253,7 +297,7 @@ var enrollDt = $('#enroll-table').DataTable({
     pageLength: 25,
     language: { url: 'https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-ES.json' },
     order: [[2, 'asc']],
-    columnDefs: [{ targets: [0, 5], orderable: false }]
+    columnDefs: [{ targets: [0, 5, 6], orderable: false }]
 });
 
 window.sfHub.on('EnrollmentStatus', function (data) {
@@ -352,9 +396,11 @@ function shareSelected() {
 
 // ── Enrolamiento ─────────────────────────────────────────────────────────────
 
+var masterDeviceSerial = '@Html.Raw(ViewBag.MasterSerial ?? "")';
+
 function startEnrollment(empId, empName) {
-    var deviceSerial = $('#device-select').val();
-    if (!deviceSerial) { sfToast('Selecciona un dispositivo primero.', 'warning'); return; }
+    var deviceSerial = masterDeviceSerial;
+    if (!deviceSerial) { sfToast('No hay dispositivo maestro configurado. Ve a Dispositivos y marca uno como maestro.', 'warning'); return; }
 
     currentEmployeeId = empId;
     currentRequestId  = null;
@@ -446,6 +492,24 @@ function deleteUser(empId, empName) {
             sfToast('Empleado eliminado correctamente.', 'success');
         },
         error: function (xhr) { sfToast(xhr.responseJSON?.error || 'Error al eliminar empleado.', 'danger'); },
+        complete: function () { sfHideProgress(); }
+    });
+}
+
+// ── Quitar de un dispositivo específico ──────────────────────────────────────
+
+function removeFromDevice(empId, devId, devName, empName) {
+    if (!confirm('¿Quitar a "' + empName + '" del dispositivo "' + devName + '"?\n\nSe enviará DATA DELETE userinfo solo a ese equipo. El empleado seguirá en los demás equipos y en el sistema.')) return;
+    sfShowProgress('Eliminando del dispositivo...');
+    $.ajax({
+        url: '@Url.Action("RemoveFromDevice","Enrollment")',
+        type: 'POST',
+        data: { employeeId: empId, deviceId: devId, __RequestVerificationToken: token },
+        success: function (r) {
+            sfToast(r.message || 'Eliminado del dispositivo.', 'success');
+            location.reload();
+        },
+        error: function (xhr) { sfToast(xhr.responseJSON?.error || 'Error al eliminar del dispositivo.', 'danger'); },
         complete: function () { sfHideProgress(); }
     });
 }

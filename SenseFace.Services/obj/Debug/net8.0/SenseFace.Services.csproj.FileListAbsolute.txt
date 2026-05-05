@@ -1,8 +1,3 @@
-C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\obj\Debug\net8.0\SenseFace.Services.csproj.AssemblyReference.cache
-C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\obj\Debug\net8.0\SenseFace.Services.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\obj\Debug\net8.0\SenseFace.Services.AssemblyInfoInputs.cache
-C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\obj\Debug\net8.0\SenseFace.Services.AssemblyInfo.cs
-C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\obj\Debug\net8.0\SenseFace.Services.csproj.CoreCompileInputs.cache
 C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\bin\Debug\net8.0\SenseFace.Services.deps.json
 C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\bin\Debug\net8.0\SenseFace.Services.dll
 C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\bin\Debug\net8.0\SenseFace.Services.pdb
@@ -10,6 +5,12 @@ C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\bin\Debug\net8.
 C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\bin\Debug\net8.0\SenseFace.Infrastructure.dll
 C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\bin\Debug\net8.0\SenseFace.Domain.pdb
 C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\bin\Debug\net8.0\SenseFace.Infrastructure.pdb
+C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\obj\Debug\net8.0\SenseFace.Services.csproj.AssemblyReference.cache
+C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\obj\Debug\net8.0\SenseFace.Services.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\obj\Debug\net8.0\SenseFace.Services.AssemblyInfoInputs.cache
+C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\obj\Debug\net8.0\SenseFace.Services.AssemblyInfo.cs
+C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\obj\Debug\net8.0\SenseFace.Services.csproj.CoreCompileInputs.cache
+C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\obj\Debug\net8.0\SenseFace.Services.sourcelink.json
 C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\obj\Debug\net8.0\SenseFac.F31A8EF8.Up2Date
 C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\obj\Debug\net8.0\SenseFace.Services.dll
 C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Services\obj\Debug\net8.0\refint\SenseFace.Services.dll

@@ -1,14 +1,49 @@
-@model List<SenseFace.Domain.Entities.AttendanceLog>
 @{ ViewData["Title"] = "Registro de Asistencia"; }
 
-<div class="d-flex align-items-center justify-content-between mb-4">
-    <h2 class="mb-0"><i class="bi bi-clock-history me-2 text-primary"></i>Registro de Asistencia</h2>
-    <div class="d-flex align-items-center gap-2">
-        <span id="att-live-badge" class="badge bg-success">
-            <i class="bi bi-broadcast me-1"></i>EN VIVO
-        </span>
-        <span class="badge bg-secondary" id="att-count">@Model.Count marcas</span>
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="mb-0"><i class="bi bi-clock-history me-2 text-primary"></i>Historial de Asistencia</h2>
+    <span id="att-live-badge" class="badge bg-success">
+        <i class="bi bi-broadcast me-1"></i>EN VIVO
+    </span>
+</div>
+
+<!-- Filtros -->
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-body py-2">
+        <div class="row g-2 align-items-end">
+            <div class="col-sm-3">
+                <label class="form-label small mb-1">Desde</label>
+                <input type="date" id="filter-from" class="form-control form-control-sm" />
+            </div>
+            <div class="col-sm-3">
+                <label class="form-label small mb-1">Hasta</label>
+                <input type="date" id="filter-to" class="form-control form-control-sm" />
+            </div>
+            <div class="col-sm-4">
+                <label class="form-label small mb-1">Empleado</label>
+                <select id="filter-employee" class="form-select form-select-sm">
+                    <option value="">Todos los empleados</option>
+                    @foreach (var emp in (ViewBag.Employees as IEnumerable<dynamic> ?? []))
+                    {
+                        <option value="@emp.Id">@emp.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-2 d-flex gap-2">
+                <button class="btn btn-primary btn-sm w-100" onclick="applyFilters()">
+                    <i class="bi bi-funnel me-1"></i>Filtrar
+                </button>
+            </div>
+        </div>
     </div>
+</div>
+
+<!-- Barra de resultados + exportar -->
+<div class="d-flex align-items-center justify-content-between mb-2">
+    <span class="text-muted small" id="att-count">Cargando...</span>
+    <button class="btn btn-outline-success btn-sm" onclick="exportCsv()">
+        <i class="bi bi-filetype-csv me-1"></i>Exportar CSV
+    </button>
 </div>
 
 <div class="card border-0 shadow-sm">
@@ -21,34 +56,12 @@
                         <th>ID</th>
                         <th>Empleado</th>
                         <th>Fecha / Hora</th>
-                        <th>Estado</th>
                         <th>Verificación</th>
                         <th>Dispositivo</th>
                         <th>Recibido</th>
                     </tr>
                 </thead>
-                <tbody>
-                    @foreach (var log in Model)
-                    {
-                        <tr>
-                            <td>@log.Id</td>
-                            <td><code>@log.ZkUserId</code></td>
-                            <td>@(log.Employee?.Name ?? "<em>-</em>")</td>
-                            <td>@log.PunchTime.ToString("yyyy-MM-dd HH:mm:ss")</td>
-                            <td>
-                                @if (log.InOutStatus == InOutStatus.CheckIn)
-                                { <span class="badge bg-success-subtle text-success border border-success-subtle">Entrada</span> }
-                                else if (log.InOutStatus == InOutStatus.CheckOut)
-                                { <span class="badge bg-danger-subtle text-danger border border-danger-subtle">Salida</span> }
-                                else
-                                { <span class="badge bg-secondary-subtle text-secondary border">@log.InOutStatus</span> }
-                            </td>
-                            <td><span class="badge bg-light text-dark border">@log.VerifyMode</span></td>
-                            <td>@(log.Device?.Name ?? "-")</td>
-                            <td class="text-muted small">@log.ReceivedAt.ToString("HH:mm:ss")</td>
-                        </tr>
-                    }
-                </tbody>
+                <tbody></tbody>
             </table>
         </div>
     </div>
@@ -56,55 +69,79 @@
 
 @section Scripts {
 <script>
-$(function () {
-    // Inicializar DataTables con la tabla de asistencia
-    var dt = $('#att-table').DataTable({
-        order: [[0, 'desc']],
-        pageLength: 25,
-        language: {
-            url: 'https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-ES.json'
-        },
-        columnDefs: [{ targets: [4,5], orderable: false }]
+var attDt = $('#att-table').DataTable({
+    serverSide: false,
+    paging:     true,
+    pageLength: 25,
+    order:      [[0, 'desc']],
+    language:   { url: 'https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-ES.json' },
+    columns: [
+        { data: 'id' },
+        { data: 'zkUserId',     render: function (v) { return '<code>' + v + '</code>'; } },
+        { data: 'employeeName' },
+        { data: 'punchTime' },
+        { data: 'verifyMode',   render: function (v) { return '<span class="badge bg-light text-dark border">' + v + '</span>'; } },
+        { data: 'deviceName' },
+        { data: 'receivedAt' }
+    ]
+});
+
+// Inicializar con rango: últimos 7 días
+(function () {
+    var today = new Date();
+    var from  = new Date(today); from.setDate(from.getDate() - 6);
+    document.getElementById('filter-to').value   = today.toISOString().slice(0, 10);
+    document.getElementById('filter-from').value = from.toISOString().slice(0, 10);
+    loadData();
+})();
+
+function buildParams() {
+    var p = {};
+    var from = $('#filter-from').val();
+    var to   = $('#filter-to').val();
+    var emp  = $('#filter-employee').val();
+    if (from) p.from = from;
+    if (to)   p.to   = to;
+    if (emp)  p.employeeId = emp;
+    return p;
+}
+
+function loadData() {
+    $.getJSON('@Url.Action("GetJson","Attendance")', buildParams(), function (data) {
+        attDt.clear();
+        attDt.rows.add(data);
+        attDt.draw();
+        $('#att-count').text(data.length + ' marca(s)');
     });
+}
 
-    // Actualiza el badge de conteo
-    function updateCount() {
-        var n = dt.rows().count();
-        $('#att-count').text(n + ' marcas');
-    }
+function applyFilters() { loadData(); }
 
-    // SignalR: recibir nueva marca y prepend a DataTables
-    window.sfHub.on("NewAttendance", function (log) {
-        var status;
-        if (log.inOutStatus === "CheckIn")
-            status = '<span class="badge bg-success-subtle text-success border border-success-subtle">Entrada</span>';
-        else if (log.inOutStatus === "CheckOut")
-            status = '<span class="badge bg-danger-subtle text-danger border border-danger-subtle">Salida</span>';
-        else
-            status = '<span class="badge bg-secondary-subtle text-secondary border">' + log.inOutStatus + '</span>';
+function exportCsv() {
+    var params = buildParams();
+    var qs = Object.keys(params).map(function (k) {
+        return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]);
+    }).join('&');
+    window.location = '@Url.Action("ExportCsv","Attendance")' + (qs ? '?' + qs : '');
+}
 
-        var verify = '<span class="badge bg-light text-dark border">' + log.verifyMode + '</span>';
+// SignalR: recibir nueva marca y añadir en tiempo real
+window.sfHub.on("NewAttendance", function (log) {
+    attDt.row.add({
+        id:           log.id,
+        zkUserId:     log.zkUserId || '-',
+        employeeName: log.employeeName || '-',
+        punchTime:    new Date(log.punchTime).toLocaleString('es-DO'),
+        verifyMode:   log.verifyMode,
+        deviceName:   log.deviceName || '-',
+        receivedAt:   new Date(log.receivedAt).toLocaleTimeString('es-DO')
+    }).draw(false);
 
-        // Agregar fila al DataTable sin reordenar para que quede primera
-        dt.row.add([
-            log.id,
-            '<code>' + (log.zkUserId || '-') + '</code>',
-            log.employeeName || '-',
-            new Date(log.punchTime).toLocaleString('es-DO'),
-            status,
-            verify,
-            log.deviceName || '-',
-            new Date(log.receivedAt).toLocaleTimeString('es-DO')
-        ]).draw(false);
+    var n = attDt.rows().count();
+    $('#att-count').text(n + ' marca(s)');
 
-        updateCount();
-
-        // Flash del badge
-        $('#att-live-badge').addClass('opacity-25');
-        setTimeout(function () { $('#att-live-badge').removeClass('opacity-25'); }, 400);
-    });
-
-    updateCount();
+    $('#att-live-badge').addClass('opacity-25');
+    setTimeout(function () { $('#att-live-badge').removeClass('opacity-25'); }, 400);
 });
 </script>
 }

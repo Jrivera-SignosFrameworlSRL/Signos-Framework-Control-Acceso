@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SenseFace.Host")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5470a23127b1c4f5c10a4614a4383a982f3aa464")]
 [assembly: System.Reflection.AssemblyProductAttribute("SenseFace.Host")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SenseFace.Host")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

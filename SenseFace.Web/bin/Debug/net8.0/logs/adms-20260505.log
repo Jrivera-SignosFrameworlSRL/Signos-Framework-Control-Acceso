@@ -1,0 +1,1389 @@
+﻿2026-05-05 09:23:49.284 [INF] ADMS TcpListener iniciado en 0.0.0.0:8080
+2026-05-05 09:47:38.121 [INF] ADMS TcpListener iniciado en 0.0.0.0:8080
+2026-05-05 11:07:51.669 [DBG] ADMS GET /iclock/cdata SN=NYU7253600053 table= body=0b
+2026-05-05 11:07:51.682 [INF] Handshake con dispositivo SN=NYU7253600053
+2026-05-05 11:07:51.954 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 11:07:51.964 [DBG] POST cdata tabla desconocida: options
+2026-05-05 11:07:52.213 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:07:52.841 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=ATTLOG body=88b
+2026-05-05 11:07:52.944 [INF] ATTLOG SN=NYU7253600053 — 2 registros guardados
+2026-05-05 11:07:53.110 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=OPERLOG body=346b
+2026-05-05 11:07:53.133 [INF] OPERLOG de SN=NYU7253600053
+2026-05-05 11:07:53.241 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:07:54.807 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:07:56.774 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:07:59.823 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:08:02.775 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:08:06.809 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:08:10.753 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:08:12.488 [DBG] ADMS GET /iclock/cdata SN=NYU7253301136 table= body=0b
+2026-05-05 11:08:12.495 [INF] Handshake con dispositivo SN=NYU7253301136
+2026-05-05 11:08:12.715 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=options body=863b
+2026-05-05 11:08:12.734 [DBG] POST cdata tabla desconocida: options
+2026-05-05 11:08:13.068 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:08:13.604 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=ATTLOG body=88b
+2026-05-05 11:08:13.624 [INF] ATTLOG SN=NYU7253301136 — 2 registros guardados
+2026-05-05 11:08:13.832 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=OPERLOG body=230b
+2026-05-05 11:08:13.840 [INF] OPERLOG de SN=NYU7253301136
+2026-05-05 11:08:14.000 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:08:15.617 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:08:15.766 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:08:17.589 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:08:20.656 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:08:20.785 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:08:23.584 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:08:26.781 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:08:27.646 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:08:31.595 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:08:32.800 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:08:36.631 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:08:39.767 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:08:41.577 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:08:46.803 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:08:47.565 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:08:53.562 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:08:55.760 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:09:00.652 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:09:03.811 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:09:07.636 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:09:12.776 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:09:16.623 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:09:21.816 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:09:24.645 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:09:31.781 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:09:33.573 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:09:41.724 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:09:42.630 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:09:52.590 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:09:52.995 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:10:02.638 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:10:02.743 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:10:12.792 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:10:13.789 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:10:22.743 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:10:23.643 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:10:32.786 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:10:33.594 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:10:42.732 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:10:43.651 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:10:53.619 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:10:53.785 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:11:03.585 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:11:03.742 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:11:13.787 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:11:14.625 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:11:23.742 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:11:24.573 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:11:33.802 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:11:34.637 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:11:43.763 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:11:44.589 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:11:54.551 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:11:54.728 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:12:04.561 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:12:04.745 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:12:14.781 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:12:15.587 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:12:24.723 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:12:25.674 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:12:34.763 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:12:34.782 [INF] Comando enviado a SN=NYU7253600053: [DATA USER] CmdId=138
+2026-05-05 11:12:34.944 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 11:12:34.952 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=138 CMD=DATA DATA=
+2026-05-05 11:12:34.967 [INF] Comando 138 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 11:12:34.977 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:12:34.984 [INF] Comando enviado a SN=NYU7253600053: [ENROLL_FP] CmdId=139
+2026-05-05 11:12:35.559 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:12:45.650 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:12:47.690 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=30b
+2026-05-05 11:12:47.696 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=139 CMD=ENROLL_FP DATA=
+2026-05-05 11:12:47.710 [INF] Comando 139 confirmado por SN=NYU7253600053 CMD=ENROLL_FP
+2026-05-05 11:12:47.722 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:12:47.733 [INF] Comando enviado a SN=NYU7253600053: [DATA QUERY] CmdId=140
+2026-05-05 11:12:47.843 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=OPERLOG body=1475b
+2026-05-05 11:12:47.857 [DBG] OPERLOG acumulado para DATA QUERY SN=NYU7253600053 (1475b)
+2026-05-05 11:12:47.867 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=OPERLOG body=43b
+2026-05-05 11:12:47.873 [DBG] OPERLOG acumulado para DATA QUERY SN=NYU7253600053 (43b)
+2026-05-05 11:12:47.979 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 11:12:47.985 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=140 CMD=DATA DATA=
+2026-05-05 11:12:47.994 [INF] Comando 140 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 11:12:48.010 [INF] DATA QUERY FINGERTMP guardado en: c:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Web\bin\Debug\net8.0\logs\FINGERTMP_NYU7253600053_20260505_111248.txt
+2026-05-05 11:12:48.038 [INF] FINGERTMP upsert: PIN=200123 EmpId=12 FID=0 Size=1432
+2026-05-05 11:12:48.064 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:12:48.315 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 11:12:48.320 [DBG] POST cdata tabla desconocida: options
+2026-05-05 11:12:48.863 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:12:49.778 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:12:52.982 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:12:54.806 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:12:55.604 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:12:57.754 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:00.796 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:04.722 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:04.731 [INF] Comando enviado a SN=NYU7253600053: [DATA USER] CmdId=141
+2026-05-05 11:13:04.854 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 11:13:04.859 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=141 CMD=DATA DATA=
+2026-05-05 11:13:04.866 [INF] Comando 141 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 11:13:04.876 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:04.885 [INF] Comando enviado a SN=NYU7253600053: [DATA QUERY] CmdId=143
+2026-05-05 11:13:05.114 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 11:13:05.119 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=143 CMD=DATA DATA=
+2026-05-05 11:13:05.131 [INF] Comando 143 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 11:13:05.136 [INF] DATA QUERY FINGERTMP guardado en: c:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Web\bin\Debug\net8.0\logs\FINGERTMP_NYU7253600053_20260505_111305.txt
+2026-05-05 11:13:05.144 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:05.397 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 11:13:05.403 [DBG] POST cdata tabla desconocida: options
+2026-05-05 11:13:05.550 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:13:05.856 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:05.867 [INF] Comando enviado a SN=NYU7253600053: [ENROLL_FP] CmdId=142
+2026-05-05 11:13:16.642 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:13:26.693 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:13:32.176 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=30b
+2026-05-05 11:13:32.181 [DBG] devicecmd SN=NYU7253600053 Return=4 ID=142 CMD=ENROLL_FP DATA=
+2026-05-05 11:13:32.190 [INF] Comando 142 confirmado por SN=NYU7253600053 CMD=ENROLL_FP
+2026-05-05 11:13:32.200 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:32.208 [INF] Comando enviado a SN=NYU7253600053: [DATA QUERY] CmdId=144
+2026-05-05 11:13:32.328 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 11:13:32.335 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=144 CMD=DATA DATA=
+2026-05-05 11:13:32.343 [INF] Comando 144 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 11:13:32.347 [INF] DATA QUERY FINGERTMP guardado en: c:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Web\bin\Debug\net8.0\logs\FINGERTMP_NYU7253600053_20260505_111332.txt
+2026-05-05 11:13:32.357 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:32.601 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 11:13:32.606 [DBG] POST cdata tabla desconocida: options
+2026-05-05 11:13:32.856 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:33.771 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:35.729 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:36.624 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:13:37.800 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:40.753 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:43.802 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:43.819 [INF] Comando enviado a SN=NYU7253600053: [DATA QUERY] CmdId=145
+2026-05-05 11:13:44.072 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 11:13:44.077 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=145 CMD=DATA DATA=
+2026-05-05 11:13:44.093 [INF] Comando 145 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 11:13:44.097 [INF] DATA QUERY FINGERTMP guardado en: c:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Web\bin\Debug\net8.0\logs\FINGERTMP_NYU7253600053_20260505_111344.txt
+2026-05-05 11:13:44.163 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:44.494 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 11:13:44.499 [DBG] POST cdata tabla desconocida: options
+2026-05-05 11:13:44.943 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:45.766 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:46.673 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:13:47.731 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:49.852 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:53.779 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:13:56.588 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:13:56.788 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:00.716 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:04.781 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:04.796 [INF] Comando enviado a SN=NYU7253600053: [DATA USER] CmdId=146
+2026-05-05 11:14:04.918 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 11:14:04.924 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=146 CMD=DATA DATA=
+2026-05-05 11:14:04.937 [INF] Comando 146 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 11:14:04.985 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:04.991 [INF] Comando enviado a SN=NYU7253600053: [DATA QUERY] CmdId=148
+2026-05-05 11:14:05.110 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 11:14:05.115 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=148 CMD=DATA DATA=
+2026-05-05 11:14:05.122 [INF] Comando 148 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 11:14:05.126 [INF] DATA QUERY FINGERTMP guardado en: c:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Web\bin\Debug\net8.0\logs\FINGERTMP_NYU7253600053_20260505_111405.txt
+2026-05-05 11:14:05.189 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:05.490 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 11:14:05.495 [DBG] POST cdata tabla desconocida: options
+2026-05-05 11:14:05.890 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:05.908 [INF] Comando enviado a SN=NYU7253600053: [ENROLL_FP] CmdId=147
+2026-05-05 11:14:06.556 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:14:17.513 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=30b
+2026-05-05 11:14:17.519 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=147 CMD=ENROLL_FP DATA=
+2026-05-05 11:14:17.527 [INF] Comando 147 confirmado por SN=NYU7253600053 CMD=ENROLL_FP
+2026-05-05 11:14:17.537 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:17.585 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:14:17.817 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:17.862 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=OPERLOG body=43b
+2026-05-05 11:14:17.872 [INF] OPERLOG de SN=NYU7253600053
+2026-05-05 11:14:18.734 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:20.759 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:22.783 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:25.709 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:25.719 [INF] Comando enviado a SN=NYU7253600053: [DATA QUERY] CmdId=149
+2026-05-05 11:14:25.830 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=OPERLOG body=1051b
+2026-05-05 11:14:25.838 [DBG] OPERLOG acumulado para DATA QUERY SN=NYU7253600053 (1051b)
+2026-05-05 11:14:25.961 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 11:14:25.968 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=149 CMD=DATA DATA=
+2026-05-05 11:14:25.977 [INF] Comando 149 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 11:14:25.984 [INF] DATA QUERY FINGERTMP guardado en: c:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Web\bin\Debug\net8.0\logs\FINGERTMP_NYU7253600053_20260505_111425.txt
+2026-05-05 11:14:25.994 [INF] FINGERTMP upsert: PIN=200123 EmpId=12 FID=1 Size=1008
+2026-05-05 11:14:26.010 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:26.258 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 11:14:26.263 [DBG] POST cdata tabla desconocida: options
+2026-05-05 11:14:26.902 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:27.584 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:14:27.720 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:29.752 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:31.715 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:34.762 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:37.628 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:14:37.707 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:41.735 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:45.769 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:47.605 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:14:50.788 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:56.782 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:14:57.577 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:15:02.784 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:15:07.627 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:15:08.786 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:15:15.726 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:15:18.549 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:15:22.761 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:15:28.566 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:15:30.715 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:15:38.607 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:15:38.766 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:15:47.741 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:15:48.142 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=ATTLOG body=46b
+2026-05-05 11:15:48.160 [INF] ATTLOG SN=NYU7253600053 — 1 registros guardados
+2026-05-05 11:15:48.651 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:15:57.923 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:15:58.552 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:16:07.710 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:16:08.557 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:16:17.732 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:16:19.571 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:16:27.778 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:16:29.536 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:16:37.831 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:16:39.648 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:16:39.658 [INF] Comando enviado a SN=NYU7253301136: [DATA USER] CmdId=150
+2026-05-05 11:16:39.785 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253301136 table= body=25b
+2026-05-05 11:16:39.792 [DBG] devicecmd SN=NYU7253301136 Return=0 ID=150 CMD=DATA DATA=
+2026-05-05 11:16:39.805 [INF] Comando 150 confirmado por SN=NYU7253301136 CMD=DATA
+2026-05-05 11:16:39.853 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:16:39.860 [INF] Comando enviado a SN=NYU7253301136: [DATA UPDATE] CmdId=151
+2026-05-05 11:16:39.985 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253301136 table= body=25b
+2026-05-05 11:16:39.990 [DBG] devicecmd SN=NYU7253301136 Return=0 ID=151 CMD=DATA DATA=
+2026-05-05 11:16:39.998 [INF] Comando 151 confirmado por SN=NYU7253301136 CMD=DATA
+2026-05-05 11:16:40.061 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:16:40.068 [INF] Comando enviado a SN=NYU7253301136: [DATA UPDATE] CmdId=152
+2026-05-05 11:16:40.190 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253301136 table= body=25b
+2026-05-05 11:16:40.195 [DBG] devicecmd SN=NYU7253301136 Return=0 ID=152 CMD=DATA DATA=
+2026-05-05 11:16:40.201 [INF] Comando 152 confirmado por SN=NYU7253301136 CMD=DATA
+2026-05-05 11:16:40.247 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:16:40.546 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=options body=863b
+2026-05-05 11:16:40.553 [DBG] POST cdata tabla desconocida: options
+2026-05-05 11:16:40.865 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:16:41.628 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:16:43.618 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:16:45.618 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:16:47.780 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:16:48.566 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:16:51.621 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:16:55.576 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:16:58.743 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:16:59.614 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:17:03.423 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=ATTLOG body=46b
+2026-05-05 11:17:03.451 [INF] ATTLOG SN=NYU7253301136 — 1 registros guardados
+2026-05-05 11:17:04.729 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:17:08.708 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:17:09.570 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:17:16.604 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:17:18.722 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:17:22.550 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:17:28.782 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:17:29.600 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:17:36.560 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:17:38.817 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:17:44.559 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:17:48.752 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:17:52.596 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:17:59.787 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:18:01.555 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:18:09.823 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:18:10.597 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:18:19.702 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:18:21.597 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:18:29.741 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:18:31.563 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:18:39.732 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:18:41.631 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:18:49.691 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:18:51.588 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:19:00.739 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:19:01.585 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:19:10.770 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:19:11.620 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:19:20.718 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:19:22.533 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:19:30.737 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:19:32.606 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:19:40.780 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:19:42.615 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:19:50.747 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:19:52.543 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:20:01.692 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:20:02.626 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:20:11.755 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:20:14.005 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:20:21.728 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:20:23.540 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:20:31.790 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:20:33.589 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:20:41.718 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:20:43.535 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:20:53.095 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:20:53.598 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:21:02.738 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:21:03.566 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:21:12.692 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:21:14.605 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:21:22.747 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:21:24.593 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:21:32.692 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:21:34.606 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:21:42.759 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:21:44.633 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:21:53.683 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:21:54.591 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:22:04.604 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:22:15.577 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:22:25.522 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:22:35.576 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:22:45.527 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:22:55.586 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:23:05.533 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:23:16.582 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:23:26.664 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:23:36.562 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:23:46.598 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:23:56.522 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:24:06.558 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:24:17.587 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:24:27.597 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:24:37.652 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:24:47.565 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:24:57.519 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:25:07.513 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:25:18.580 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:25:21.656 [DBG] ADMS GET /iclock/cdata SN=NYU7253600053 table= body=0b
+2026-05-05 11:25:21.660 [INF] Handshake con dispositivo SN=NYU7253600053
+2026-05-05 11:25:22.836 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:25:22.856 [INF] Comando enviado a SN=NYU7253600053: [DATA USER] CmdId=153
+2026-05-05 11:25:23.006 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 11:25:23.014 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=153 CMD=DATA DATA=
+2026-05-05 11:25:23.025 [INF] Comando 153 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 11:25:23.036 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:25:23.044 [INF] Comando enviado a SN=NYU7253600053: [ENROLL_FP] CmdId=154
+2026-05-05 11:25:28.552 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:25:34.550 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=30b
+2026-05-05 11:25:34.559 [DBG] devicecmd SN=NYU7253600053 Return=6 ID=154 CMD=ENROLL_FP DATA=
+2026-05-05 11:25:34.573 [INF] Comando 154 confirmado por SN=NYU7253600053 CMD=ENROLL_FP
+2026-05-05 11:25:34.592 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:25:34.598 [INF] Comando enviado a SN=NYU7253600053: [DATA QUERY] CmdId=155
+2026-05-05 11:25:34.855 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 11:25:34.860 [DBG] POST cdata tabla desconocida: options
+2026-05-05 11:25:34.873 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 11:25:34.878 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=155 CMD=DATA DATA=
+2026-05-05 11:25:34.885 [INF] Comando 155 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 11:25:34.890 [INF] DATA QUERY FINGERTMP guardado en: c:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Web\bin\Debug\net8.0\logs\FINGERTMP_NYU7253600053_20260505_112534.txt
+2026-05-05 11:25:34.898 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:25:36.453 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:25:36.667 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:25:38.608 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:25:38.703 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:25:40.721 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:25:43.742 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:25:46.680 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:25:48.514 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:25:50.712 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:25:54.743 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:25:58.579 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:25:59.674 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:26:04.704 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:26:08.596 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:26:10.744 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:26:16.677 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:26:19.565 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:26:23.728 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:26:29.509 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:26:30.662 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:26:39.562 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:26:39.725 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:26:47.678 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:26:49.519 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:26:56.724 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:26:59.617 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:27:05.688 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:27:09.588 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:27:15.744 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:27:20.569 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:27:25.704 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:27:30.596 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:27:36.722 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:27:40.526 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:27:46.755 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:27:50.598 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:27:56.671 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:28:00.556 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:28:06.741 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:28:10.501 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:28:16.716 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:28:21.582 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:28:26.660 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:28:31.594 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:28:37.716 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:28:41.587 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:28:47.663 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:28:51.496 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:28:57.715 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:29:01.526 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:29:07.665 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:29:11.554 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:29:17.716 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:29:22.577 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:29:27.660 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:29:32.506 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:29:38.696 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:29:42.566 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:29:48.741 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:29:52.576 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:29:58.696 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:30:02.511 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:30:08.654 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:30:13.770 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:30:18.712 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:30:23.554 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:30:28.659 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:30:33.578 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:30:39.691 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:30:43.517 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:30:49.737 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:30:53.581 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:30:59.692 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:31:03.522 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:31:09.742 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:31:14.492 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:31:19.705 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:31:24.534 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:31:29.654 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:31:34.601 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:31:40.688 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:31:44.598 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:31:50.740 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:31:54.538 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:32:00.736 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:32:04.571 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:32:10.671 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 11:32:15.590 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 11:45:11.140 [INF] ADMS TcpListener detenido.
+2026-05-05 11:45:32.320 [INF] ADMS TcpListener iniciado en 0.0.0.0:8080
+2026-05-05 11:49:24.512 [INF] ADMS TcpListener detenido.
+2026-05-05 12:01:45.124 [INF] ADMS TcpListener iniciado en 0.0.0.0:8080
+2026-05-05 12:02:48.686 [DBG] ADMS GET /iclock/cdata SN=NYU7253600053 table= body=0b
+2026-05-05 12:02:48.704 [INF] Handshake con dispositivo SN=NYU7253600053
+2026-05-05 12:02:49.885 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:02:53.538 [DBG] ADMS GET /iclock/cdata SN=NYU7253301136 table= body=0b
+2026-05-05 12:02:53.544 [INF] Handshake con dispositivo SN=NYU7253301136
+2026-05-05 12:02:54.629 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:02:54.786 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:02:58.715 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:02:59.636 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:03:03.637 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:03:03.749 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:03:08.662 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:03:08.769 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:03:13.654 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:03:14.739 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:03:19.602 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:03:20.778 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:03:25.650 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:03:27.724 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:03:32.599 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:03:34.758 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:03:39.637 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:03:42.795 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:03:47.593 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:03:51.722 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:03:56.632 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:04:00.770 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:04:05.585 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:04:09.716 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:04:14.625 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:04:19.768 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:04:24.580 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:04:24.606 [INF] Comando enviado a SN=NYU7253301136: [DATA USER] CmdId=156
+2026-05-05 12:04:24.730 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253301136 table= body=25b
+2026-05-05 12:04:24.737 [DBG] devicecmd SN=NYU7253301136 Return=0 ID=156 CMD=DATA DATA=
+2026-05-05 12:04:24.752 [INF] Comando 156 confirmado por SN=NYU7253301136 CMD=DATA
+2026-05-05 12:04:24.761 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:04:24.769 [INF] Comando enviado a SN=NYU7253301136: [DATA UPDATE] CmdId=157
+2026-05-05 12:04:25.035 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=options body=863b
+2026-05-05 12:04:25.044 [DBG] POST cdata tabla desconocida: options
+2026-05-05 12:04:25.054 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253301136 table= body=25b
+2026-05-05 12:04:25.059 [DBG] devicecmd SN=NYU7253301136 Return=0 ID=157 CMD=DATA DATA=
+2026-05-05 12:04:25.067 [INF] Comando 157 confirmado por SN=NYU7253301136 CMD=DATA
+2026-05-05 12:04:25.076 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:04:25.084 [INF] Comando enviado a SN=NYU7253301136: [DATA UPDATE] CmdId=158
+2026-05-05 12:04:25.206 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253301136 table= body=25b
+2026-05-05 12:04:25.212 [DBG] devicecmd SN=NYU7253301136 Return=0 ID=158 CMD=DATA DATA=
+2026-05-05 12:04:25.218 [INF] Comando 158 confirmado por SN=NYU7253301136 CMD=DATA
+2026-05-05 12:04:25.228 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:04:25.483 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=options body=863b
+2026-05-05 12:04:25.488 [DBG] POST cdata tabla desconocida: options
+2026-05-05 12:04:25.723 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:04:26.575 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:04:28.594 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:04:29.719 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:04:30.613 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:04:33.637 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:04:36.578 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:04:39.763 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:04:39.770 [INF] Comando enviado a SN=NYU7253600053: [DATA USER] CmdId=159
+2026-05-05 12:04:39.892 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 12:04:39.910 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=159 CMD=DATA DATA=
+2026-05-05 12:04:39.927 [INF] Comando 159 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 12:04:39.937 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:04:39.943 [INF] Comando enviado a SN=NYU7253600053: [DATA UPDATE] CmdId=160
+2026-05-05 12:04:40.204 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 12:04:40.211 [DBG] POST cdata tabla desconocida: options
+2026-05-05 12:04:40.224 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 12:04:40.228 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=160 CMD=DATA DATA=
+2026-05-05 12:04:40.236 [INF] Comando 160 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 12:04:40.245 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:04:40.259 [INF] Comando enviado a SN=NYU7253600053: [DATA UPDATE] CmdId=161
+2026-05-05 12:04:40.380 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 12:04:40.385 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=161 CMD=DATA DATA=
+2026-05-05 12:04:40.391 [INF] Comando 161 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 12:04:40.399 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:04:40.607 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:04:40.653 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 12:04:40.657 [DBG] POST cdata tabla desconocida: options
+2026-05-05 12:04:40.904 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:04:41.744 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:04:43.760 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:04:44.634 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:04:45.777 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:04:48.698 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:04:49.561 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:04:52.725 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:04:55.793 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:04:56.753 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:05:00.779 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:05:01.624 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:05:05.717 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:05:07.657 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:05:10.749 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:05:14.607 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:05:16.783 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:05:21.643 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:05:22.719 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:05:29.610 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:05:29.760 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:05:36.693 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:05:36.706 [INF] Comando enviado a SN=NYU7253600053: [DATA USER] CmdId=162
+2026-05-05 12:05:36.829 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 12:05:36.833 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=162 CMD=DATA DATA=
+2026-05-05 12:05:36.843 [INF] Comando 162 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 12:05:36.852 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:05:37.565 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:05:37.598 [INF] Comando enviado a SN=NYU7253301136: [DATA USER] CmdId=162
+2026-05-05 12:05:37.727 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253301136 table= body=25b
+2026-05-05 12:05:37.731 [DBG] devicecmd SN=NYU7253301136 Return=0 ID=162 CMD=DATA DATA=
+2026-05-05 12:05:37.738 [INF] Comando 162 confirmado por SN=NYU7253301136 CMD=DATA
+2026-05-05 12:05:37.751 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:05:37.758 [INF] Comando enviado a SN=NYU7253301136: [DATA UPDATE] CmdId=164
+2026-05-05 12:05:37.879 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253301136 table= body=25b
+2026-05-05 12:05:37.886 [DBG] devicecmd SN=NYU7253301136 Return=0 ID=164 CMD=DATA DATA=
+2026-05-05 12:05:37.895 [INF] Comando 164 confirmado por SN=NYU7253301136 CMD=DATA
+2026-05-05 12:05:37.899 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:05:37.909 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:05:37.910 [INF] Comando enviado a SN=NYU7253600053: [DATA UPDATE] CmdId=163
+2026-05-05 12:05:38.037 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 12:05:38.047 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=163 CMD=DATA DATA=
+2026-05-05 12:05:38.061 [INF] Comando 163 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 12:05:38.072 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:05:38.163 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=options body=863b
+2026-05-05 12:05:38.168 [DBG] POST cdata tabla desconocida: options
+2026-05-05 12:05:38.325 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 12:05:38.330 [DBG] POST cdata tabla desconocida: options
+2026-05-05 12:05:38.717 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:05:38.879 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:05:39.634 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:05:39.696 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:05:41.657 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:05:41.731 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:05:43.576 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:05:43.752 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:05:46.599 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:05:46.775 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:05:49.622 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:05:50.895 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:05:53.649 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:05:54.733 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:05:58.631 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:05:58.753 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:03.640 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:06:03.748 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:08.713 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:06:08.777 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:13.548 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=ATTLOG body=47b
+2026-05-05 12:06:13.613 [INF] ATTLOG SN=NYU7253600053 — 1 registros guardados
+2026-05-05 12:06:14.693 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:06:14.843 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:17.761 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=ATTLOG body=47b
+2026-05-05 12:06:17.782 [INF] ATTLOG SN=NYU7253301136 — 1 registros guardados
+2026-05-05 12:06:20.675 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:06:20.826 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:27.612 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:06:27.738 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:34.652 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:06:34.676 [INF] Comando enviado a SN=NYU7253301136: [DATA USER] CmdId=165
+2026-05-05 12:06:34.722 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:34.729 [INF] Comando enviado a SN=NYU7253600053: [DATA USER] CmdId=166
+2026-05-05 12:06:34.796 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253301136 table= body=25b
+2026-05-05 12:06:34.801 [DBG] devicecmd SN=NYU7253301136 Return=0 ID=165 CMD=DATA DATA=
+2026-05-05 12:06:34.811 [INF] Comando 165 confirmado por SN=NYU7253301136 CMD=DATA
+2026-05-05 12:06:34.822 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:06:34.887 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 12:06:34.891 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=166 CMD=DATA DATA=
+2026-05-05 12:06:34.898 [INF] Comando 166 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 12:06:34.908 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:35.766 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:06:35.888 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:35.900 [INF] Comando enviado a SN=NYU7253600053: [DATA UPDATE] CmdId=167
+2026-05-05 12:06:36.082 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 12:06:36.088 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=167 CMD=DATA DATA=
+2026-05-05 12:06:36.094 [INF] Comando 167 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 12:06:36.104 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:36.477 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 12:06:36.482 [DBG] POST cdata tabla desconocida: options
+2026-05-05 12:06:36.580 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:06:36.589 [INF] Comando enviado a SN=NYU7253301136: [DATA UPDATE] CmdId=166
+2026-05-05 12:06:36.712 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253301136 table= body=25b
+2026-05-05 12:06:36.716 [DBG] devicecmd SN=NYU7253301136 Return=0 ID=166 CMD=DATA DATA=
+2026-05-05 12:06:36.724 [INF] Comando 166 confirmado por SN=NYU7253301136 CMD=DATA
+2026-05-05 12:06:36.732 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:06:36.884 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:36.975 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=options body=863b
+2026-05-05 12:06:36.981 [DBG] POST cdata tabla desconocida: options
+2026-05-05 12:06:37.731 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:06:37.780 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:38.649 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:06:39.744 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:40.581 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:06:41.710 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:42.600 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:06:44.761 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:44.776 [INF] Comando enviado a SN=NYU7253600053: [DATA DELETE] CmdId=168
+2026-05-05 12:06:45.002 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 12:06:45.017 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=168 CMD=DATA DATA=
+2026-05-05 12:06:45.034 [INF] Comando 168 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 12:06:45.046 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:45.342 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 12:06:45.348 [DBG] POST cdata tabla desconocida: options
+2026-05-05 12:06:45.624 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:06:45.924 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:46.740 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:48.650 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:06:48.702 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:51.776 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:52.590 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:06:54.718 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:06:57.607 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:06:57.783 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:07:01.716 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:07:02.577 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:07:05.692 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:07:07.619 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:07:10.723 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:07:13.629 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:07:15.784 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:07:19.630 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:07:21.785 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:07:26.578 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:07:27.821 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:07:33.626 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:07:34.772 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:07:41.619 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:07:41.763 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:07:49.606 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:07:51.188 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:07:58.785 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:07:59.621 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:08:07.776 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:08:08.636 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:08:16.751 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:08:16.780 [INF] Comando enviado a SN=NYU7253600053: [DATA DELETE] CmdId=169
+2026-05-05 12:08:17.097 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 12:08:17.103 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=169 CMD=DATA DATA=
+2026-05-05 12:08:17.121 [INF] Comando 169 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 12:08:17.130 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:08:17.431 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 12:08:17.438 [DBG] POST cdata tabla desconocida: options
+2026-05-05 12:08:17.935 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:08:18.568 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:08:18.713 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:08:20.780 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:08:22.746 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:08:25.696 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:08:28.619 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:08:28.765 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:08:32.778 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:08:36.708 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:08:38.639 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:08:38.924 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=ATTLOG body=46b
+2026-05-05 12:08:38.953 [INF] ATTLOG SN=NYU7253600053 — 1 registros guardados
+2026-05-05 12:08:41.839 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:08:46.061 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=ATTLOG body=46b
+2026-05-05 12:08:46.086 [INF] ATTLOG SN=NYU7253301136 — 1 registros guardados
+2026-05-05 12:08:46.773 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:08:48.733 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:08:52.776 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:08:58.770 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:08:59.582 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:09:05.741 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:09:09.548 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:09:12.725 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:09:19.571 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:09:20.847 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:09:28.708 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:09:29.620 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:09:37.751 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:09:39.676 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:09:46.713 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:09:49.622 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:09:57.755 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:09:59.772 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=ATTLOG body=46b
+2026-05-05 12:09:59.805 [INF] ATTLOG SN=NYU7253600053 — 1 registros guardados
+2026-05-05 12:10:00.646 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:10:07.794 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:10:10.613 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:10:17.634 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=ATTLOG body=46b
+2026-05-05 12:10:17.648 [INF] ATTLOG SN=NYU7253301136 — 1 registros guardados
+2026-05-05 12:10:17.717 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:10:20.656 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:10:27.763 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:10:30.583 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:10:37.712 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:10:40.647 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:10:47.761 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:10:47.783 [INF] Comando enviado a SN=NYU7253600053: [DATA DELETE] CmdId=170
+2026-05-05 12:10:48.091 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 12:10:48.105 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=170 CMD=DATA DATA=
+2026-05-05 12:10:48.127 [INF] Comando 170 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 12:10:48.136 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:10:48.462 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 12:10:48.468 [DBG] POST cdata tabla desconocida: options
+2026-05-05 12:10:48.943 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:10:50.581 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:10:51.162 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:10:52.754 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:10:54.758 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:10:57.704 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:11:00.728 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:11:01.616 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:11:04.742 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:11:08.802 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:11:11.572 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:11:13.690 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:11:18.712 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:11:20.979 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=ATTLOG body=46b
+2026-05-05 12:11:21.012 [INF] ATTLOG SN=NYU7253301136 — 1 registros guardados
+2026-05-05 12:11:21.685 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:11:24.715 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:11:30.719 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:11:31.641 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:11:37.710 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:11:41.551 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:11:44.789 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:11:51.577 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:11:53.761 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:12:01.730 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:12:02.582 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:12:10.697 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:12:12.619 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:12:19.751 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:12:22.708 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:12:23.365 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=ATTLOG body=47b
+2026-05-05 12:12:23.400 [INF] ATTLOG SN=NYU7253301136 — 1 registros guardados
+2026-05-05 12:12:28.815 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=ATTLOG body=41b
+2026-05-05 12:12:28.827 [INF] ATTLOG SN=NYU7253301136 — 1 registros guardados
+2026-05-05 12:12:29.768 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:12:32.698 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:12:39.680 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:12:42.539 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:12:50.912 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:12:52.565 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:13:00.751 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:13:03.564 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:13:10.776 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:13:13.591 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:13:20.702 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:13:23.572 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:13:30.750 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:13:33.085 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=ATTLOG body=47b
+2026-05-05 12:13:33.109 [INF] ATTLOG SN=NYU7253301136 — 1 registros guardados
+2026-05-05 12:13:33.696 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:13:40.749 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:13:43.552 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:13:44.531 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=ATTLOG body=41b
+2026-05-05 12:13:44.550 [INF] ATTLOG SN=NYU7253301136 — 1 registros guardados
+2026-05-05 12:13:51.680 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:13:53.783 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:14:01.839 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:14:04.678 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:14:11.719 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:14:14.583 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:14:21.761 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:14:24.624 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:14:31.721 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:14:34.611 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:14:41.701 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:14:42.385 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=OPERLOG body=38b
+2026-05-05 12:14:42.400 [INF] OPERLOG de SN=NYU7253301136
+2026-05-05 12:14:44.571 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:14:52.736 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:14:55.788 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:15:02.671 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:15:05.629 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:15:12.699 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:15:15.577 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:15:22.742 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:15:25.623 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:15:32.669 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:15:35.575 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:15:42.717 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:15:45.615 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:15:53.755 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:15:56.571 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:16:03.716 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:16:06.614 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:16:13.683 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:16:16.565 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:16:23.746 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:16:26.621 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:16:33.671 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:16:36.568 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:16:43.744 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:16:44.185 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=ATTLOG body=47b
+2026-05-05 12:16:44.222 [INF] ATTLOG SN=NYU7253301136 — 1 registros guardados
+2026-05-05 12:16:46.689 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:16:52.259 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=OPERLOG body=38b
+2026-05-05 12:16:52.285 [INF] OPERLOG de SN=NYU7253301136
+2026-05-05 12:16:54.762 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:16:57.600 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:17:04.736 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:17:07.556 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:17:14.756 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:17:17.596 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:17:24.716 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:17:27.583 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:17:31.874 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=OPERLOG body=38b
+2026-05-05 12:17:31.884 [INF] OPERLOG de SN=NYU7253301136
+2026-05-05 12:17:34.666 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:17:37.554 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:17:43.819 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=ATTLOG body=47b
+2026-05-05 12:17:43.848 [INF] ATTLOG SN=NYU7253301136 — 1 registros guardados
+2026-05-05 12:17:44.732 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:17:47.709 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:17:55.694 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:17:58.600 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:18:05.751 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:18:08.579 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:18:15.742 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:18:18.599 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:18:25.673 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:18:28.554 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:18:35.741 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:18:38.606 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:18:45.823 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:18:47.564 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=ATTLOG body=47b
+2026-05-05 12:18:47.590 [INF] ATTLOG SN=NYU7253301136 — 1 registros guardados
+2026-05-05 12:18:48.675 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:18:55.606 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=OPERLOG body=38b
+2026-05-05 12:18:55.638 [INF] OPERLOG de SN=NYU7253301136
+2026-05-05 12:18:56.744 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:18:59.570 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:19:06.739 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:19:09.607 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:19:16.690 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:19:19.554 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:19:26.732 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:19:29.598 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:19:36.752 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:19:39.590 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:19:46.655 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:19:49.578 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:19:57.706 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:20:00.520 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:20:07.653 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:20:10.577 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:20:17.715 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:20:20.545 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:20:27.670 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:20:30.595 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:20:37.722 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:20:40.552 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:20:46.280 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=ATTLOG body=46b
+2026-05-05 12:20:46.305 [INF] ATTLOG SN=NYU7253301136 — 1 registros guardados
+2026-05-05 12:20:47.681 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:20:50.637 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:20:58.722 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:01.581 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:21:01.601 [INF] Comando enviado a SN=NYU7253301136: [DATA DELETE] CmdId=171
+2026-05-05 12:21:01.904 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=options body=863b
+2026-05-05 12:21:01.908 [DBG] POST cdata tabla desconocida: options
+2026-05-05 12:21:01.921 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253301136 table= body=25b
+2026-05-05 12:21:01.926 [DBG] devicecmd SN=NYU7253301136 Return=0 ID=171 CMD=DATA DATA=
+2026-05-05 12:21:01.945 [INF] Comando 171 confirmado por SN=NYU7253301136 CMD=DATA
+2026-05-05 12:21:01.988 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:21:02.765 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:21:03.647 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:21:05.614 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:21:07.555 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:21:08.693 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:10.580 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:21:13.521 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:21:17.591 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:21:18.736 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:21.659 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:21:26.568 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:21:28.697 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:28.729 [INF] Comando enviado a SN=NYU7253600053: [DATA USER] CmdId=172
+2026-05-05 12:21:28.848 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 12:21:28.862 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=172 CMD=DATA DATA=
+2026-05-05 12:21:28.876 [INF] Comando 172 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 12:21:29.016 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:29.030 [INF] Comando enviado a SN=NYU7253600053: [DATA UPDATE] CmdId=173
+2026-05-05 12:21:29.283 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 12:21:29.289 [DBG] POST cdata tabla desconocida: options
+2026-05-05 12:21:29.301 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 12:21:29.305 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=173 CMD=DATA DATA=
+2026-05-05 12:21:29.312 [INF] Comando 173 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 12:21:29.323 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:29.331 [INF] Comando enviado a SN=NYU7253600053: [DATA UPDATE] CmdId=174
+2026-05-05 12:21:29.453 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 12:21:29.463 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=174 CMD=DATA DATA=
+2026-05-05 12:21:29.475 [INF] Comando 174 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 12:21:29.488 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:29.728 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 12:21:29.733 [DBG] POST cdata tabla desconocida: options
+2026-05-05 12:21:29.981 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:30.694 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:31.589 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:21:32.670 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:34.666 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:36.703 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=ATTLOG body=46b
+2026-05-05 12:21:36.739 [INF] ATTLOG SN=NYU7253600053 — 1 registros guardados
+2026-05-05 12:21:37.592 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:21:37.778 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:40.699 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:43.593 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:21:44.724 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:48.777 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:50.589 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:21:54.794 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:54.814 [INF] Comando enviado a SN=NYU7253600053: [DATA DELETE] CmdId=175
+2026-05-05 12:21:55.120 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=25b
+2026-05-05 12:21:55.132 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=175 CMD=DATA DATA=
+2026-05-05 12:21:55.151 [INF] Comando 175 confirmado por SN=NYU7253600053 CMD=DATA
+2026-05-05 12:21:55.162 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:55.478 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 12:21:55.482 [DBG] POST cdata tabla desconocida: options
+2026-05-05 12:21:55.876 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:56.756 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:58.545 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:21:58.554 [INF] Comando enviado a SN=NYU7253301136: [DATA USER] CmdId=176
+2026-05-05 12:21:58.675 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253301136 table= body=25b
+2026-05-05 12:21:58.682 [DBG] devicecmd SN=NYU7253301136 Return=0 ID=176 CMD=DATA DATA=
+2026-05-05 12:21:58.689 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:21:58.691 [INF] Comando 176 confirmado por SN=NYU7253301136 CMD=DATA
+2026-05-05 12:21:58.704 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:21:59.719 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:21:59.738 [INF] Comando enviado a SN=NYU7253301136: [DATA UPDATE] CmdId=177
+2026-05-05 12:21:59.971 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253301136 table= body=25b
+2026-05-05 12:21:59.975 [DBG] devicecmd SN=NYU7253301136 Return=0 ID=177 CMD=DATA DATA=
+2026-05-05 12:21:59.988 [INF] Comando 177 confirmado por SN=NYU7253301136 CMD=DATA
+2026-05-05 12:22:00.028 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:22:00.034 [INF] Comando enviado a SN=NYU7253301136: [DATA UPDATE] CmdId=178
+2026-05-05 12:22:00.159 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253301136 table= body=25b
+2026-05-05 12:22:00.169 [DBG] devicecmd SN=NYU7253301136 Return=0 ID=178 CMD=DATA DATA=
+2026-05-05 12:22:00.182 [INF] Comando 178 confirmado por SN=NYU7253301136 CMD=DATA
+2026-05-05 12:22:00.230 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:22:00.530 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=options body=863b
+2026-05-05 12:22:00.541 [DBG] POST cdata tabla desconocida: options
+2026-05-05 12:22:00.756 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:22:00.835 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:22:01.629 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:22:03.592 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:22:03.720 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:22:05.559 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:22:06.814 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:22:08.608 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:22:10.725 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:22:11.580 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:22:14.729 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:22:15.582 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:22:19.533 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:22:19.747 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:22:24.512 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=ATTLOG body=46b
+2026-05-05 12:22:24.529 [INF] ATTLOG SN=NYU7253301136 — 1 registros guardados
+2026-05-05 12:22:24.635 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:22:24.657 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:22:29.571 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:22:30.646 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:22:35.586 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:22:36.680 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:22:41.599 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:22:43.724 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:22:48.551 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:22:51.675 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:22:56.647 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:22:59.715 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:23:04.582 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:23:07.656 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:23:12.578 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:23:16.703 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:23:21.594 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:23:25.674 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:23:30.546 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:23:35.687 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:23:40.580 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:23:45.731 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:23:50.619 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:23:56.807 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:24:01.527 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:24:06.719 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:24:11.586 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:24:16.722 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:24:21.511 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:24:26.643 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:24:31.558 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:24:36.699 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:24:41.605 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:24:46.647 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:24:51.559 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:24:57.692 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:25:02.512 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:25:07.736 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:25:12.559 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:25:17.691 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:30:56.377 [INF] ADMS TcpListener iniciado en 0.0.0.0:8080
+2026-05-05 12:30:56.748 [DBG] ADMS GET /iclock/cdata SN=NYU7253600053 table= body=0b
+2026-05-05 12:30:56.762 [INF] Handshake con dispositivo SN=NYU7253600053
+2026-05-05 12:30:57.721 [DBG] ADMS GET /iclock/cdata SN=NYU7253301136 table= body=0b
+2026-05-05 12:30:57.727 [INF] Handshake con dispositivo SN=NYU7253301136
+2026-05-05 12:30:57.804 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:30:58.645 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:31:02.650 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:31:03.565 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:31:06.691 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:31:07.586 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:31:11.654 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:31:12.657 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:31:16.684 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:31:17.516 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:31:22.651 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:31:23.532 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:31:28.684 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:31:29.540 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:31:35.717 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:31:36.617 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:31:42.664 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:31:43.566 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:31:50.625 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:31:51.560 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:31:59.699 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:32:00.546 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:32:08.633 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:32:09.583 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:32:17.697 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:32:18.489 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:32:27.733 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:32:28.521 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:32:37.704 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:32:38.555 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:32:47.658 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:32:48.591 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:32:58.804 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:32:59.891 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:33:08.667 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:33:09.583 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:33:18.624 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:33:19.539 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:33:28.674 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:33:29.581 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:33:38.672 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:33:39.532 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:33:48.692 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:33:49.575 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:33:59.616 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:34:00.546 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:34:09.690 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:34:10.496 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:34:19.725 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:34:20.545 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:34:29.625 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:34:30.504 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:34:39.675 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:34:40.560 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:34:49.622 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:34:50.517 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:35:00.684 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:35:01.559 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:35:10.658 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:35:11.552 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:35:20.708 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:35:21.600 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:35:30.622 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:35:31.503 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:35:40.689 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:35:41.548 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:35:50.693 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:35:51.547 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:36:01.712 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:36:02.497 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:36:11.652 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:36:12.553 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:36:21.701 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:36:22.519 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:36:31.661 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:36:32.480 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:36:41.629 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:36:42.537 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:36:51.682 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:36:52.516 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:37:02.646 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:37:03.546 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:37:12.696 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:37:13.493 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:37:22.662 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:37:23.512 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:37:32.609 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:37:33.532 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:37:42.685 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:37:43.477 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:37:52.612 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:37:53.537 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:38:03.631 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:38:04.509 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:38:13.681 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:38:14.569 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:38:23.690 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:38:24.521 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:38:33.654 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:38:34.565 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:38:43.700 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:38:44.519 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:38:53.649 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:38:54.564 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:39:04.690 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:39:05.571 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:39:14.649 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:39:15.552 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:39:24.626 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:39:25.548 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:39:29.514 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=OPERLOG body=38b
+2026-05-05 12:39:29.538 [INF] OPERLOG de SN=NYU7253600053
+2026-05-05 12:39:34.624 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:39:35.522 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:39:43.327 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=OPERLOG body=38b
+2026-05-05 12:39:43.342 [INF] OPERLOG de SN=NYU7253301136
+2026-05-05 12:39:45.551 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:43:01.445 [INF] ADMS TcpListener detenido.
+2026-05-05 12:43:16.763 [INF] ADMS TcpListener iniciado en 0.0.0.0:8085
+2026-05-05 12:43:19.073 [DBG] ADMS GET /iclock/cdata SN=NYU7253301136 table= body=0b
+2026-05-05 12:43:19.088 [INF] Handshake con dispositivo SN=NYU7253301136
+2026-05-05 12:43:19.224 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=options body=863b
+2026-05-05 12:43:19.233 [DBG] POST cdata tabla desconocida: options
+2026-05-05 12:43:22.071 [DBG] ADMS GET /iclock/cdata SN=NYU7253600053 table= body=0b
+2026-05-05 12:43:22.077 [INF] Handshake con dispositivo SN=NYU7253600053
+2026-05-05 12:43:22.222 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=options body=863b
+2026-05-05 12:43:22.227 [DBG] POST cdata tabla desconocida: options
+2026-05-05 12:43:23.600 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:43:24.033 [DBG] ADMS POST /iclock/cdata SN=NYU7253301136 table=OPERLOG body=51b
+2026-05-05 12:43:24.064 [INF] OPERLOG de SN=NYU7253301136
+2026-05-05 12:43:29.707 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:43:29.793 [INF] Comando enviado a SN=NYU7253600053: [INFO] CmdId=179
+2026-05-05 12:43:30.281 [DBG] ADMS POST /iclock/devicecmd SN=NYU7253600053 table= body=1555b
+2026-05-05 12:43:30.299 [DBG] devicecmd SN=NYU7253600053 Return=0 ID=179 CMD=INFO
+~DeviceName=SenseFace 2A
+MAC=00:17:61:11:9b:0e
+TransactionCount=36
+~MaxAttLogCount=15
+UserCount=3
+~MaxUserCount=30
+PhotoFunOn=1
+~MaxUserPhotoCount=3000
+UserPicURLFunOn=1
+FingerFunOn=1
+~AlgVer=10
+FPVersion=10
+~MaxFingerCount=30
+FPCount=3
+FaceFunOn=1
+FaceVersion=40
+~MaxFaceCount=1500
+FaceCount=0
+FvFunOn=0
+FvVersion=3
+~MaxFvCount=10
+FvCount=0
+PvFunOn=0
+PvVersion=12
+~MaxPvCount=0
+PvCount=0
+MainTime=1970-01-01 00:00:00
+FlashSize=5371080
+FreeFlashSize=5077156
+Language=101
+VOLUME=70
+DtFmt=9
+IPAddress=10.8.12.68
+IsTFT=1
+~Platform=ZAM70_TFT
+Brightness=0
+BackupDev=0
+~OEMVendor=ZKTECO CO., LTD.
+FWVersion=ZAM70-NF24HA-Ver3.3.12
+PushVersion=Ver 3.1.2S-20250616
+CardProtFormat=1
+UserPhotoCount=0
+ATTPhotoCount=0
+UserCardCount=0
+SubcontractingUpgradeFunOn=1
+~ZKFPVersion=10
+~SerialNumber=NYU7253600053
+IsSupportNFC=0
+AccSupportFunList=001000001010100000000000000000000010001110100000000000000000000000000000000000000000000000000000
+~DSTF=1
+Reader1IOState=1
+MultiCardInterTimeFunOn=1
+MachineTZFunOn=1
+MaxMCUCardBits=
+authKey=
+BioPhotoFun=1
+BioDataFun=
+VisilightFun=1
+~MaxBioPhotoCount=1500
+RegDeviceType=
+AutoServerFunOn=1
+MultiBioDataSupport=0:1:0:0:0:0:0:0:0:1
+MultiBioPhotoSupport=0:0:0:0:0:0:0:0:0:1
+MultiBioVersion=0:10.0:0:0:0:0:0:0:0:40.1
+MaxMultiBioPhotoCount=0:0:0:0:0:0:0:0:0:1500
+MaxMultiBioDataCount=0:3000:0:0:0:0:0:0:0:1500
+IRTempDetectionFunOn=
+MaskDetectionFunOn=
+VisualIntercomFunOn=1
+VideoTID=
+QRCodeDecryptFunList=
+VideoProtocol=8
+IsSupportQRcode=0
+QRCodeEnable=
+wgRuleVer=
+LivePvFunOn=
+SipDeviceType=0
+SipEnableUnit=1 DATA=
+2026-05-05 12:43:30.330 [INF] Comando 179 confirmado por SN=NYU7253600053 CMD=INFO
+~DeviceName=SenseFace 2A
+MAC=00:17:61:11:9b:0e
+TransactionCount=36
+~MaxAttLogCount=15
+UserCount=3
+~MaxUserCount=30
+PhotoFunOn=1
+~MaxUserPhotoCount=3000
+UserPicURLFunOn=1
+FingerFunOn=1
+~AlgVer=10
+FPVersion=10
+~MaxFingerCount=30
+FPCount=3
+FaceFunOn=1
+FaceVersion=40
+~MaxFaceCount=1500
+FaceCount=0
+FvFunOn=0
+FvVersion=3
+~MaxFvCount=10
+FvCount=0
+PvFunOn=0
+PvVersion=12
+~MaxPvCount=0
+PvCount=0
+MainTime=1970-01-01 00:00:00
+FlashSize=5371080
+FreeFlashSize=5077156
+Language=101
+VOLUME=70
+DtFmt=9
+IPAddress=10.8.12.68
+IsTFT=1
+~Platform=ZAM70_TFT
+Brightness=0
+BackupDev=0
+~OEMVendor=ZKTECO CO., LTD.
+FWVersion=ZAM70-NF24HA-Ver3.3.12
+PushVersion=Ver 3.1.2S-20250616
+CardProtFormat=1
+UserPhotoCount=0
+ATTPhotoCount=0
+UserCardCount=0
+SubcontractingUpgradeFunOn=1
+~ZKFPVersion=10
+~SerialNumber=NYU7253600053
+IsSupportNFC=0
+AccSupportFunList=001000001010100000000000000000000010001110100000000000000000000000000000000000000000000000000000
+~DSTF=1
+Reader1IOState=1
+MultiCardInterTimeFunOn=1
+MachineTZFunOn=1
+MaxMCUCardBits=
+authKey=
+BioPhotoFun=1
+BioDataFun=
+VisilightFun=1
+~MaxBioPhotoCount=1500
+RegDeviceType=
+AutoServerFunOn=1
+MultiBioDataSupport=0:1:0:0:0:0:0:0:0:1
+MultiBioPhotoSupport=0:0:0:0:0:0:0:0:0:1
+MultiBioVersion=0:10.0:0:0:0:0:0:0:0:40.1
+MaxMultiBioPhotoCount=0:0:0:0:0:0:0:0:0:1500
+MaxMultiBioDataCount=0:3000:0:0:0:0:0:0:0:1500
+IRTempDetectionFunOn=
+MaskDetectionFunOn=
+VisualIntercomFunOn=1
+VideoTID=
+QRCodeDecryptFunList=
+VideoProtocol=8
+IsSupportQRcode=0
+QRCodeEnable=
+wgRuleVer=
+LivePvFunOn=
+SipDeviceType=0
+SipEnableUnit=1
+2026-05-05 12:43:30.440 [DBG] ADMS POST /iclock/cdata SN=NYU7253600053 table=OPERLOG body=51b
+2026-05-05 12:43:30.449 [INF] OPERLOG de SN=NYU7253600053
+2026-05-05 12:43:30.557 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:43:31.970 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:43:32.689 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:43:33.544 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:43:34.614 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:43:36.645 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:43:39.674 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:43:42.603 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:43:43.514 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:43:46.628 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:43:50.660 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:43:53.462 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:43:55.594 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:44:00.626 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:44:03.511 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:44:06.659 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:44:12.594 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:44:13.460 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:44:19.628 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:44:24.704 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:44:26.664 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:44:34.552 [DBG] ADMS GET /iclock/getrequest SN=NYU7253301136 table= body=0b
+2026-05-05 12:44:35.625 [DBG] ADMS GET /iclock/getrequest SN=NYU7253600053 table= body=0b
+2026-05-05 12:44:41.606 [INF] ADMS TcpListener detenido.

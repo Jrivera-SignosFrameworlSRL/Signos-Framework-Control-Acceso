@@ -12,15 +12,18 @@ public sealed class EnrollmentController(AppDbContext db, EnrollmentService enro
     {
         var employees = await db.Employees
             .Include(e => e.Biometrics)
+            .Include(e => e.Devices).ThenInclude(ed => ed.Device)
             .OrderBy(e => e.Name)
             .ToListAsync(ct);
 
         var devices = await db.Devices
             .Where(d => d.IsActive)
-            .OrderBy(d => d.Name)
+            .OrderByDescending(d => d.IsEnrolmentMaster)
+            .ThenBy(d => d.Name)
             .ToListAsync(ct);
 
         ViewBag.Devices = devices;
+        ViewBag.MasterSerial = devices.FirstOrDefault(d => d.IsEnrolmentMaster)?.SerialNumber ?? devices.FirstOrDefault()?.SerialNumber ?? "";
         return View(employees);
     }
 
@@ -72,15 +75,35 @@ public sealed class EnrollmentController(AppDbContext db, EnrollmentService enro
         return Ok(new { message = "Enrolamiento cancelado." });
     }
 
-    // POST /Enrollment/DeleteUser/{employeeId}
+    // POST /Enrollment/DeleteUser/{id}
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteUser(int employeeId, CancellationToken ct)
+    public async Task<IActionResult> DeleteUser(int id, CancellationToken ct)
     {
         try
         {
-            await enrollmentSvc.DeleteUserAsync(employeeId, ct);
+            await enrollmentSvc.DeleteUserAsync(id, ct);
             return Ok(new { message = "Usuario eliminado del dispositivo y de la base de datos." });
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { error = ex.Message });
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, new { error = ex.Message });
+        }
+    }
+
+    // POST /Enrollment/RemoveFromDevice — quita al empleado de un solo dispositivo
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> RemoveFromDevice(int employeeId, int deviceId, CancellationToken ct)
+    {
+        try
+        {
+            await enrollmentSvc.RemoveFromDeviceAsync(employeeId, deviceId, ct);
+            return Ok(new { message = "Empleado eliminado del dispositivo." });
         }
         catch (KeyNotFoundException ex)
         {
@@ -96,18 +119,18 @@ public sealed class EnrollmentController(AppDbContext db, EnrollmentService enro
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Share(
-        [FromForm] int[] employeeIds,
+        [FromForm] int[] EmployeeIds,
         [FromForm] string targetSerial,
         CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(targetSerial))
             return BadRequest(new { error = "Selecciona un dispositivo destino." });
-        if (employeeIds is null || employeeIds.Length == 0)
+        if (EmployeeIds is null || EmployeeIds.Length == 0)
             return BadRequest(new { error = "Selecciona al menos un empleado." });
 
         try
         {
-            var count = await enrollmentSvc.ReplicateEmployeesToDeviceAsync(employeeIds, targetSerial, ct);
+            var count = await enrollmentSvc.ReplicateEmployeesToDeviceAsync(EmployeeIds, targetSerial, ct);
             return Ok(new
             {
                 message  = $"Compartidos {count} empleado(s) con {targetSerial}.",

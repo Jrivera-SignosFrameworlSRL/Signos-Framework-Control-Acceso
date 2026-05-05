@@ -29,12 +29,11 @@ public sealed class AttendanceService(
 
         var log = new AttendanceLog
         {
-            ZkUserId    = zkUserId,
-            EmployeeId  = employee?.Id,
-            DeviceId    = device?.Id,
-            PunchTime   = punchTime,
-            VerifyMode  = (VerifyMode)verifyMode,
-            InOutStatus = (InOutStatus)inOutStatus
+            ZkUserId   = zkUserId,
+            EmployeeId = employee?.Id,
+            DeviceId   = device?.Id,
+            PunchTime  = punchTime,
+            VerifyMode = (VerifyMode)verifyMode
         };
 
         db.AttendanceLogs.Add(log);
@@ -66,7 +65,6 @@ public sealed class AttendanceService(
             emp?.Name,
             log.PunchTime,
             log.VerifyMode.ToString(),
-            log.InOutStatus.ToString(),
             dev?.Name,
             log.ReceivedAt);
 }

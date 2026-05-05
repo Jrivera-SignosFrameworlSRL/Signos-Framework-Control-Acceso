@@ -1,7 +1,6 @@
 namespace SenseFace.Domain.Entities;
 
 public enum VerifyMode { Password = 0, Fingerprint = 1, Card = 3, Face = 15 }
-public enum InOutStatus { CheckIn = 0, CheckOut = 1, BreakOut = 2, BreakIn = 3, OvertimeIn = 4, OvertimeOut = 5 }
 
 public class AttendanceLog
 {
@@ -15,6 +14,5 @@ public class AttendanceLog
     public string ZkUserId { get; set; } = string.Empty;
     public DateTime PunchTime { get; set; }
     public VerifyMode VerifyMode { get; set; }
-    public InOutStatus InOutStatus { get; set; }
     public DateTime ReceivedAt { get; set; } = DateTime.UtcNow;
 }

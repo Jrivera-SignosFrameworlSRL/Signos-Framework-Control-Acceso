@@ -3,6 +3,8 @@
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SignosControlAsistencia</AssemblyName>
+    <RootNamespace>SenseFace.Web</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>

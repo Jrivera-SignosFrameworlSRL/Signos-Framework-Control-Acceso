@@ -1,4 +1,4 @@
-# SenseFace 2A — Sistema de Control de Asistencia Biométrica
+# Signos Control Asistencia
 
 Sistema de gestión de asistencia y enrolamiento biométrico para dispositivos **ZKTeco SenseFace 2A**, desarrollado en **.NET 8** con ASP.NET Core MVC. Comunicación exclusiva vía protocolo **ADMS HTTP** sobre TCP — sin dependencia de `zkemkeeper.dll`.
 
@@ -10,16 +10,15 @@ Sistema de gestión de asistencia y enrolamiento biométrico para dispositivos *
 - [Proyectos de la solución](#proyectos-de-la-solución)
 - [Base de datos](#base-de-datos)
 - [Protocolo ADMS](#protocolo-adms)
-- [Funcionalidades disponibles](#funcionalidades-disponibles)
+- [Funcionalidades](#funcionalidades)
 - [Módulo de Enrolamiento](#módulo-de-enrolamiento)
 - [Módulo de Asistencia](#módulo-de-asistencia)
-- [Gestión de Empleados y Dispositivos](#gestión-de-empleados-y-dispositivos)
-- [Notificaciones en tiempo real (SignalR)](#notificaciones-en-tiempo-real-signalr)
-- [Comportamiento del dispositivo al extraer información](#comportamiento-del-dispositivo-al-extraer-información)
+- [Notificaciones en tiempo real SignalR](#notificaciones-en-tiempo-real-signalr)
 - [Configuración](#configuración)
 - [Cómo ejecutar](#cómo-ejecutar)
-- [Endpoints API REST](#endpoints-api-rest)
+- [Endpoints web](#endpoints-web)
 - [Estructura de carpetas](#estructura-de-carpetas)
+- [Tecnologías utilizadas](#tecnologías-utilizadas)
 
 ---
 
@@ -32,7 +31,7 @@ Sistema de gestión de asistencia y enrolamiento biométrico para dispositivos *
 └──────────────────────┬──────────────────────────────┘
                        │  TCP :8080 (ADMS)
 ┌──────────────────────▼──────────────────────────────┐
-│               SenseFace.Web  (servidor)              │
+│         Signos Control Asistencia (servidor)         │
 │  IP: 10.8.12.67  —  Kestrel :5000                   │
 │                                                      │
 │  ┌─────────────────┐    ┌────────────────────────┐   │
@@ -48,7 +47,7 @@ Sistema de gestión de asistencia y enrolamiento biométrico para dispositivos *
 │                           │                          │
 │  ┌────────────────────────▼──────────────────────┐   │
 │  │   SenseFace.Infrastructure (EF Core)          │   │
-│  │   AppDbContext → SQL Server SenseFaceDB2      │   │
+│  │   AppDbContext → SQL Server SignosControlAsistencia │
 │  └───────────────────────────────────────────────┘   │
 └─────────────────────────────────────────────────────┘
 ```
@@ -69,16 +68,20 @@ Sistema de gestión de asistencia y enrolamiento biométrico para dispositivos *
 | `SenseFace.Infrastructure` | Class Library | EF Core, AppDbContext, migraciones |
 | `SenseFace.Services` | Class Library | Lógica de negocio: asistencia y enrolamiento |
 | `SenseFace.AdmsServer` | Class Library | Servidor TCP ADMS (protocolo ZKTeco) |
-| `SenseFace.Web` | ASP.NET Core MVC | UI web + host del servidor ADMS |
-| `SenseFace.Api` | ASP.NET Core Web API | REST API (endpoints de asistencia y dispositivos) |
-| `SenseFace.Host` | ASP.NET Core | Host consolidado (API + ADMS en un proceso) |
+| `SenseFace.Web` | ASP.NET Core MVC | UI web + host del servidor ADMS (**punto de entrada principal**) |
+| `SenseFace.Api` | ASP.NET Core Web API | REST API independiente (legado) |
+| `SenseFace.Host` | ASP.NET Core | Host consolidado (legado) |
 | `SenseFace.Tests` | xUnit | Pruebas unitarias |
+
+> En producción solo se publica `SenseFace.Web` — ya incorpora ADMS, SignalR, MVC y lógica de negocio en un único proceso.
 
 ---
 
 ## Base de datos
 
-**SQL Server** — Base de datos: `SenseFaceDB2`
+**SQL Server** — Base de datos: `SignosControlAsistencia`
+
+Las migraciones se aplican automáticamente al arrancar (`ApplyMigrations()` en `Program.cs`).
 
 ### Tablas
 
@@ -88,9 +91,10 @@ Sistema de gestión de asistencia y enrolamiento biométrico para dispositivos *
 | `Id` | int PK | Identificador interno |
 | `Name` | nvarchar(100) | Nombre descriptivo del equipo |
 | `IpAddress` | nvarchar(45) unique | Dirección IP del dispositivo |
-| `Port` | int | Puerto (por defecto 4370) |
+| `Port` | int | Puerto de comunicación (por defecto 4370) |
 | `SerialNumber` | nvarchar(50) unique | Número de serie ZKTeco |
-| `IsActive` | bit | Activo/inactivo para replicación y comandos |
+| `IsActive` | bit | Activo/inactivo — afecta envío de comandos |
+| `IsEnrolmentMaster` | bit | Solo uno puede ser maestro; dispositivo preseleccionado al enrolar |
 | `CreatedAt` | datetime2 | Fecha de registro |
 
 #### `Employees`
@@ -116,6 +120,19 @@ Sistema de gestión de asistencia y enrolamiento biométrico para dispositivos *
 | `TemplateSize` | int | Longitud del template |
 | `EnrolledAt` | datetime2 | Fecha de captura |
 
+#### `EmployeeDevices`
+Tabla de relación muchos-a-muchos entre empleados y dispositivos. Fuente de verdad de "en qué equipos vive cada empleado".
+
+| Columna | Tipo | Descripción |
+|---|---|---|
+| `Id` | int PK | Identificador interno |
+| `EmployeeId` | int FK | Relación con `Employees` (cascade delete) |
+| `DeviceId` | int FK | Relación con `Devices` (cascade delete) |
+| `LinkedAt` | datetime2 | Cuándo se estableció el vínculo |
+| `LinkSource` | nvarchar(20) | `"Enrollment"` o `"Share"` |
+
+> Índice único compuesto `(EmployeeId, DeviceId)` — un empleado no puede estar dos veces en el mismo equipo.
+
 #### `AttendanceLogs`
 | Columna | Tipo | Descripción |
 |---|---|---|
@@ -125,7 +142,6 @@ Sistema de gestión de asistencia y enrolamiento biométrico para dispositivos *
 | `ZkUserId` | nvarchar(20) | PIN raw recibido del dispositivo |
 | `PunchTime` | datetime2 | Fecha/hora del marcaje |
 | `VerifyMode` | int | `0`=Contraseña, `1`=Huella, `3`=Tarjeta, `15`=Rostro |
-| `InOutStatus` | int | `0`=Entrada, `1`=Salida, `2`=BreakOut, `3`=BreakIn, `4`=OvertimeIn, `5`=OvertimeOut |
 | `ReceivedAt` | datetime2 | Fecha en que el servidor recibió el registro |
 
 #### `EnrollmentRequests`
@@ -134,7 +150,7 @@ Sistema de gestión de asistencia y enrolamiento biométrico para dispositivos *
 | `Id` | int PK | Identificador |
 | `EmployeeId` | int FK | Empleado (cascade delete) |
 | `EmployeeName` | nvarchar(120) | Nombre en el momento de la solicitud |
-| `DeviceSerial` | nvarchar(50) | Dispositivo donde se enrola físicamente |
+| `DeviceSerial` | nvarchar(50) | Dispositivo donde se captura la huella |
 | `Status` | int | Ver estados abajo |
 | `RequestedAt` | datetime2 | Cuándo se solicitó |
 | `EnrolledAt` | datetime2? | Cuándo se completó |
@@ -146,18 +162,18 @@ Sistema de gestión de asistencia y enrolamiento biométrico para dispositivos *
 |---|---|---|
 | 0 | `Pending` | Solicitud creada, esperando que el monitor procese |
 | 1 | `CommandSent` | Comandos enviados al dispositivo |
-| 2 | `WaitingBiometrics` | Esperando siguiente template (reservado) |
-| 3 | `Completed` | Enrolamiento completado con éxito |
-| 4 | `Failed` | Error durante el proceso |
+| 2 | `WaitingBiometrics` | Reservado |
+| 3 | `Completed` | Huella registrada con éxito |
+| 4 | `Failed` | Timeout o error durante el proceso |
 | 5 | `Cancelled` | Cancelado por el usuario o por nueva solicitud |
 
 #### `DeviceCommandQueue`
 | Columna | Tipo | Descripción |
 |---|---|---|
 | `Id` | int PK | Identificador interno |
-| `CommandId` | int | ID secuencial que el dispositivo usa para confirmar |
+| `CommandId` | int | ID secuencial que el dispositivo usa para confirmar (ACK) |
 | `DeviceSerial` | nvarchar(50) | Dispositivo destino |
-| `CommandType` | nvarchar(50) | Tipo de comando ADMS |
+| `CommandType` | nvarchar(50) | Tipo de comando ADMS (`DATA USER`, `ENROLL_FP`, etc.) |
 | `Payload` | nvarchar(max) | Payload completo con prefijo `C:{CommandId}:...` |
 | `Status` | int | `0`=Pending, `1`=Sent, `2`=Acknowledged, `3`=Failed |
 | `CreatedAt` | datetime2 | Con soporte para `offsetSeconds` (retraso programado) |
@@ -167,7 +183,7 @@ Sistema de gestión de asistencia y enrolamiento biométrico para dispositivos *
 
 ## Protocolo ADMS
 
-El SenseFace 2A **no usa zkemkeeper.dll**. Comunica exclusivamente vía **HTTP/1.1 sobre TCP crudo** (no HttpListener estándar). El dispositivo inicia cada conexión y la cierra al terminar.
+El SenseFace 2A **no usa zkemkeeper.dll**. Comunica exclusivamente vía **HTTP/1.1 sobre TCP crudo** (TcpListener, no HttpListener estándar). El dispositivo inicia cada conexión y la cierra al terminar.
 
 ### Endpoints implementados
 
@@ -178,134 +194,124 @@ El SenseFace 2A **no usa zkemkeeper.dll**. Comunica exclusivamente vía **HTTP/1
 | `POST` | `/iclock/cdata?SN=...&table=ENROLL_FP` | Template de huella dactilar durante enrolamiento |
 | `POST` | `/iclock/cdata?SN=...&table=FACE` | Template facial durante enrolamiento |
 | `POST` | `/iclock/cdata?SN=...&table=BIODATA` | Template biométrico genérico |
-| `POST` | `/iclock/cdata?SN=...&table=USERINFO` | Sincronización de perfil de usuario (log only) |
-| `POST` | `/iclock/cdata?SN=...&table=OPERLOG` | Log operacional del dispositivo (log only) |
+| `POST` | `/iclock/cdata?SN=...&table=OPERLOG` | Log operacional / respuesta a DATA QUERY |
+| `POST` | `/iclock/cdata?SN=...&table=USERINFO` | Sincronización de perfil (log only) |
 | `POST` | `/iclock/cdata?SN=...&table=ATTPHOTO` | Foto del marcaje (log only) |
 | `GET` | `/iclock/getrequest?SN=...` | El dispositivo consulta comandos pendientes (cada ~10s) |
-| `POST` | `/iclock/devicecmd?SN=...` | Confirmación de comando ejecutado por el dispositivo |
+| `POST` | `/iclock/devicecmd?SN=...` | Confirmación de comando ejecutado por el dispositivo (ACK) |
 | `GET` | `/iclock/registry?SN=...` | Autoregistro del dispositivo al conectarse |
 
-### Respuesta del handshake (`options=all`)
-```
-GET OPTION FROM:{SN}
-ATTLOGStamp=None
-OPERLOGStamp=9999
-ATTPHOTOStamp=None
-ErrorDelay=30
-Delay=10
-TransTimes=00:00;14:05
-TransInterval=1
-TransFlag=TransData AttLog OpLog EnrollUser
-Realtime=1
-Encrypt=None
-```
+### Comandos ADMS soportados
 
-### Formato de comandos en cola (`/getrequest`)
-```
-C:{CommandId}:DATA USER PIN={zkUserId}\tName={nombre}\tPassword=\tCard=\tRole={privilegio}\tStartTime=0\tEndTime=0\t
-C:{CommandId}:ENROLL_FP PIN={zkUserId}\tFPIndex=1\tDuress=0\t
-C:{CommandId}:DATA DELETE tablename=fingertmp PIN={zkUserId}\tFPIndex=255\t
-C:{CommandId}:DATA DELETE tablename=userinfo PIN={zkUserId}\t
-C:{CommandId}:DATA UPDATE tablename=fingertmp\tPIN={zkUserId}\tNo={idx}\tIndex={idx}\tValid=1\tDuress=0\tType=1\tMajorVer=9\tMinorVer=0\tFormat=0\tTemplate={base64}\t
-```
+| Comando | Payload (TAB = `\t`) | Propósito |
+|---|---|---|
+| `DATA USER` | `C:{id}:DATA USER PIN=\tName=\tPassword=\tCard=\tRole=\tStartTime=0\tEndTime=0\t` | Registra/actualiza perfil en el equipo |
+| `ENROLL_FP` | `C:{id}:ENROLL_FP PIN=\tFID=\tDuress=0\t` | Activa pantalla de captura de huella |
+| `DATA QUERY FINGERTMP` | `C:{id}:DATA QUERY FINGERTMP PIN=\tFID=` | Solicita templates almacenados del usuario |
+| `DATA UPDATE fingertmp` | `C:{id}:DATA UPDATE fingertmp\tPIN=\tFID=\tSize=\tValid=1\tTMP=` | Inserta huella en el equipo (replicación) |
+| `DATA DELETE userinfo` | `C:{id}:DATA DELETE userinfo PIN=\t` | Elimina usuario completo (perfil + huellas) del equipo |
 
 ---
 
-## Funcionalidades disponibles
+## Funcionalidades
 
 ### Dashboard (`/`)
-- Conteo de dispositivos activos / total
-- Total de empleados registrados
-- Marcajes del día (contador)
-- Último marcaje recibido
-- Tabla de últimos 10 marcajes del día con actualización en tiempo real
+- Contadores: dispositivos activos, total de empleados, marcajes del día, último marcaje
+- Tabla de últimos 10 marcajes del día con actualización en tiempo real vía SignalR
 
 ### Gestión de Empleados (`/Employee`)
-- Listado con DataTables (paginado, filtrable, ordenable)
-- Crear empleado con PIN (ZkUserId), nombre, departamento y privilegio
+- Listado paginado con DataTables (filtrable, ordenable)
+- Crear empleado: PIN (ZkUserId), nombre, departamento, privilegio
 - Editar empleado desde modal AJAX
-- Eliminar empleado (cascade a biométricos y logs)
+- Eliminar empleado (cascade a Biometrics, EnrollmentRequests y EmployeeDevices)
 - Validación de PIN único en servidor
 
 ### Gestión de Dispositivos (`/Device`)
-- Listado en tarjetas
-- Registrar nuevo dispositivo (IP, nombre, número de serie)
-- Activar / desactivar dispositivo (afecta replicación y envío de comandos)
-- Alerta de configuración con IP del servidor y puerto ADMS
+- Listado en tarjetas con estado activo/inactivo
+- Registrar nuevo dispositivo (nombre, IP, puerto, número de serie)
+- **Editar** dispositivo desde el mismo modal
+- **Eliminar** dispositivo (limpia comandos en cola; AttendanceLogs quedan con DeviceId=null)
+- Activar / Desactivar dispositivo
+- **Marcar como Maestro** — dispositivo preseleccionado para enrolamiento (badge `★ Maestro`)
 
-### Asistencia (`/Attendance`)
-- Tabla de últimas 500 marcajes con modo de verificación e in/out status
-- Actualización en tiempo real vía SignalR (nuevas filas se insertan al tope con animación)
-- Badge indicador de registros recibidos en vivo
+### Historial de Asistencia (`/Attendance`)
+- Filtros: rango de fechas (por defecto últimos 7 días) y empleado
+- Carga AJAX vía DataTables (hasta 1000 registros por consulta)
+- **Exportar CSV** con BOM UTF-8 respetando los filtros activos
+- Actualización en tiempo real vía SignalR (nuevas marcas se insertan sin recargar)
 
 ### Enrolamiento Biométrico (`/Enrollment`)
-- Listado de empleados con botón de acción por fila
-- Selector de dispositivo destino
-- Botón **Enrolar** — inicia el proceso en el dispositivo seleccionado
-- Botón **Eliminar** — borra biométricos de BD y envía comandos de limpieza al dispositivo
-- Modal con barra de progreso y estado actualizado en tiempo real vía SignalR
+- Layout 80/20: tabla de empleados (izquierda) y panel "Compartir con" (derecha)
+- **Panel dispositivo maestro** (solo lectura): muestra nombre, SN e IP del equipo maestro
+- Si no hay maestro configurado, alerta y botones deshabilitados
+- **Columna Dispositivos**: badges con el nombre de cada equipo donde está el empleado; botón **×** por badge para desvincular de ese equipo individualmente
+- Botón **Agregar huella** (incremental) — no destruye huellas previas
+- Botón **Eliminar** — borra el empleado del sistema y envía `DATA DELETE userinfo` a todos los equipos activos
+- **Panel Compartir**: checkboxes por dispositivo, envío paralelo a múltiples equipos
+- Modal de progreso con barra animada y estado en tiempo real (SignalR)
 - Historial de los últimos 50 enrolamientos con estado y fechas
 
 ---
 
 ## Módulo de Enrolamiento
 
-### Flujo completo (1 dedo — índice derecho)
+### Flujo "Agregar huella" (incremental)
 
 ```
-[Usuario hace clic en "Enrolar" en la web]
+[Clic en "Agregar huella" en la web]
         │
         ▼
 POST /Enrollment/Start
   → Cancela enrolamientos activos del mismo empleado/dispositivo
-  → Borra biométricos existentes (pizarra limpia)
-  → Encola: DATA DELETE tablename=fingertmp PIN={zkId} FPIndex=255
   → Crea EnrollmentRequest (Status = Pending)
+  → NO borra huellas existentes
         │
         ▼  (hasta 5 segundos)
 EnrollmentMonitor detecta Pending
-  → Encola: C:{id}:DATA USER PIN={zkId} Name=...
-  → Encola: C:{id+1}:ENROLL_FP PIN={zkId} FPIndex=1 [+3s offset]
+  → Determina nextFid = max(FingerIndex) + 1  (o 0 si sin huellas)
+  → Encola: DATA USER PIN={zkId} Name=...
+  → Encola: ENROLL_FP PIN={zkId} FID={nextFid} [offset +2s]
+  → Encola: DATA QUERY FINGERTMP PIN={zkId} FID={nextFid}
   → Status = CommandSent
   → Notifica UI vía SignalR
         │
         ▼  (dispositivo hace GET /getrequest)
-Dispositivo recibe ENROLL_FP
-  → El dispositivo activa el lector
-  → Usuario coloca el dedo índice derecho
+Dispositivo recibe DATA USER → ENROLL_FP → activa pantalla de captura
+  → Usuario coloca el dedo en el lector
         │
-        ▼
-Dispositivo POST /iclock/cdata?table=ENROLL_FP
-  Body: PIN={zkId}\tFPIndex=1\tValid=1\tTemplate={Base64}\t...
-  → Se guarda Biometric en BD (upsert)
-  → Status = Completed
-  → EnrolledAt = UtcNow
-  → SignalR notifica "✅ Enrolamiento completo"
-  → Se replica a todos los demás dispositivos activos (background)
+        ▼  (cada 20s)
+EnrollmentMonitor reenvía DATA QUERY FINGERTMP
+  → Cuando count(Biometrics) > snapshot inicial → Status = Completed
+  → Upsert en EmployeeDevices (vínculo empleado ↔ dispositivo)
+  → SignalR notifica "Enrolamiento completado"
+  → Timeout a los 60s sin nueva huella → Status = Failed
 ```
 
-### Eliminación de usuario
+### Eliminación de usuario (`/Enrollment/DeleteUser/{id}`)
 
 ```
-POST /Enrollment/DeleteUser/{employeeId}
-  → Cancela enrolamientos activos
-  → DELETE FROM Biometrics WHERE EmployeeId = {id}
-  → Por cada dispositivo activo:
-      Encola: DATA DELETE tablename=fingertmp PIN={zkId} FPIndex=255
-      Encola: DATA DELETE tablename=userinfo  PIN={zkId}
+→ Por cada dispositivo activo:
+    Encola: DATA DELETE userinfo PIN={zkId}  (borra perfil + huellas del equipo)
+→ Elimina Employee de BD
+→ Cascade: Biometrics, EnrollmentRequests, EmployeeDevices
+→ AttendanceLogs quedan con EmployeeId=null (historial preservado)
 ```
 
-> **Nota:** El identificador interno `employeeId` se usa para localizar al empleado en la BD. El comando enviado al dispositivo siempre usa `ZkUserId` (PIN), que es el identificador que el SenseFace 2A reconoce.
-
-### Replicación a otros dispositivos
-
-Cuando un enrolamiento se completa en un dispositivo, el servidor replica automáticamente los biométricos a todos los demás dispositivos activos:
+### Desvinculación de un solo dispositivo (`/Enrollment/RemoveFromDevice`)
 
 ```
-Por cada dispositivo activo (excepto el de origen):
-  Encola: DATA USER  (registrar perfil)
-  Encola: DATA UPDATE tablename=fingertmp  (huella)
-  Encola: DATA UPDATE tablename=biodata    (rostro, si aplica)
+→ Encola: DATA DELETE userinfo PIN={zkId}  (solo al dispositivo seleccionado)
+→ Elimina fila de EmployeeDevices para ese (employeeId, deviceId)
+→ No toca Biometrics ni otros dispositivos
+```
+
+### Replicación a dispositivos (`/Enrollment/Share`)
+
+```
+Por cada empleado seleccionado y cada dispositivo destino:
+  → Encola: DATA USER  (registrar perfil)
+  → Encola: DATA UPDATE fingertmp  (una por cada huella almacenada, offset +2s)
+  → Upsert en EmployeeDevices
 ```
 
 ---
@@ -323,33 +329,14 @@ Ejemplo real:
 001\t2026-04-29 08:15:00\t0\t15\t0\n
 ```
 
-| Campo | Valor en el ejemplo | Significado |
+| Campo | Valor | Significado |
 |---|---|---|
 | PIN | `001` | ZkUserId del empleado |
 | FechaHora | `2026-04-29 08:15:00` | Momento del marcaje |
-| InOutStatus | `0` | Entrada (CheckIn) |
+| InOutStatus | `0` | Entrada (solo en el protocolo del dispositivo; no se almacena en BD) |
 | VerifyMode | `15` | Verificación facial |
 
 > El PIN puede venir con metadatos adicionales (`"1 FPIndex=1 Duress=0"`). El servidor extrae solo el número antes del primer espacio.
-
----
-
-## Gestión de Empleados y Dispositivos
-
-### Parámetros de empleado enviados al dispositivo
-
-Al enrolar o replicar, se envía a cada dispositivo:
-
-```
-DATA USER PIN={ZkUserId}\tName={Nombre}\tPassword=\tCard=\tRole={Privilege}\tStartTime=0\tEndTime=0\t
-```
-
-| Campo ADMS | Campo en BD | Valores |
-|---|---|---|
-| `PIN` | `ZkUserId` | Hasta 20 caracteres |
-| `Name` | `Name` | Hasta 120 caracteres |
-| `Role` | `Privilege` | `0` = Usuario, `14` = Admin |
-| `StartTime` / `EndTime` | — | Fijo en `0` (sin restricción horaria) |
 
 ---
 
@@ -357,141 +344,34 @@ DATA USER PIN={ZkUserId}\tName={Nombre}\tPassword=\tCard=\tRole={Privilege}\tSta
 
 **Hub:** `/hubs/attendance`
 
-| Evento | Datos | Cuándo se emite |
-|---|---|---|
-| `NewAttendance` | `AttLogDto` (id, pin, nombre, hora, modo, in/out, dispositivo) | Al guardar un nuevo ATTLOG |
-| `EnrollmentStatus` | `{ requestId, status, notes }` | En cada transición de estado del enrolamiento |
+| Evento | Payload | Cuándo se emite | Pantalla |
+|---|---|---|---|
+| `NewAttendance` | `AttLogDto` (id, pin, nombre, hora, modo, dispositivo) | Al guardar nuevo ATTLOG | Dashboard, Asistencia |
+| `EnrollmentStatus` | `{ requestId, status, notes }` | En cada transición del enrolamiento | Enrolamiento |
+| `BiometricsUpdated` | `{ employeeId, biometricsCount }` | Cuando suben o bajan los biométricos de un empleado | Enrolamiento |
+| `AdmsLog` | `{ message }` | Actividad del servidor ADMS | (consola interna) |
 
-La UI escucha ambos eventos en `site.js` mediante `window.sfHub.on(...)` con reconexión automática (`withAutomaticReconnect([0, 2000, 5000, 10000, 30000])`).
-
----
-
-## Comportamiento del dispositivo al extraer información biométrica
-
-Cuando el servidor envía el comando `ENROLL_FP` y el dispositivo captura la huella, el dispositivo hace `POST /iclock/cdata?table=ENROLL_FP` con el template en el body. El servidor maneja los siguientes escenarios:
-
-### Campos tab-separados del body
-
-```
-PIN={zkId}\tFPIndex={n}\tValid={0|1}\tDuress={0|1}\tType={n}\tTemplate={Base64}\t
-```
-
-### Escenario 1 — Template con valor válido (caso normal)
-
-```
-PIN=001\tFPIndex=1\tValid=1\tDuress=0\tTemplate=AAAAABBB...==\t
-```
-
-**Comportamiento:** Se extrae el Base64, se hace upsert en la tabla `Biometrics`, se avanza el estado del enrolamiento a `Completed`, y se notifica la UI. El dispositivo recibe respuesta `HTTP 200 OK`.
-
-### Escenario 2 — Campo Template ausente o cadena vacía
-
-```
-PIN=001\tFPIndex=1\tValid=0\t
-```
-o
-```
-PIN=001\tFPIndex=1\tTemplate=\t
-```
-
-**Comportamiento del servidor:**
-
-```csharp
-var templateB64 = fields.GetValueOrDefault("Template", string.Empty).Trim();
-
-if (string.IsNullOrEmpty(templateB64))
-{
-    await resp.SendAsync("OK");
-    return;  // ← Se descarta silenciosamente
-}
-```
-
-- No se guarda ningún registro en `Biometrics`.
-- No se avanza el estado del enrolamiento.
-- El dispositivo recibe `HTTP 200 OK` igualmente.
-- No se registra error ni alerta en los logs.
-- **El enrolamiento queda en estado `CommandSent` esperando que el dispositivo reintente o el usuario repita la captura.**
-
-### Escenario 3 — Campo `null` (clave inexistente en el body)
-
-`ParseTabFields()` usa `GetValueOrDefault("Template", string.Empty)`, por lo que una clave ausente se trata como cadena vacía. **Comportamiento idéntico al Escenario 2.**
-
-### Escenario 4 — Campo PIN ausente o vacío
-
-```csharp
-var pin = fields.GetValueOrDefault("PIN", string.Empty).Trim();
-
-if (string.IsNullOrEmpty(pin))
-{
-    await resp.SendAsync("OK");
-    return;
-}
-```
-
-- Se descarta el template completo sin guardarlo.
-- Respuesta `HTTP 200 OK` al dispositivo.
-
-### Escenario 5 — PIN con metadatos adicionales
-
-Algunos firmwares envían el PIN con información extra:
-```
-PIN=001 FPIndex=1 Duress=0\t...
-```
-
-El servidor extrae solo el segmento antes del primer espacio:
-```csharp
-var rawPin = cols[0].Trim();
-var pin    = rawPin.Contains(' ') ? rawPin[..rawPin.IndexOf(' ')] : rawPin;
-```
-
-### Escenario 6 — Empleado no existe en BD para ese PIN
-
-```csharp
-var emp = await db.Employees.FirstOrDefaultAsync(e => e.ZkUserId == pin, ct);
-
-if (emp is null)
-{
-    _logger.LogWarning("Template recibido para PIN={PIN} pero no existe en BD", pin);
-    await resp.SendAsync("OK");
-    return;
-}
-```
-
-- Se registra advertencia en el log.
-- No se guarda template.
-- El enrolamiento no avanza.
-- Respuesta `HTTP 200 OK` al dispositivo.
-
-### Resumen de comportamiento por escenario
-
-| Escenario | Template guardado | Estado avanza | Log | Respuesta |
-|---|---|---|---|---|
-| Template Base64 válido | ✅ Upsert en BD | ✅ Completed | Info | 200 OK |
-| Template cadena vacía | ❌ | ❌ | Sin log | 200 OK |
-| Campo Template ausente (null) | ❌ | ❌ | Sin log | 200 OK |
-| PIN ausente o vacío | ❌ | ❌ | Sin log | 200 OK |
-| PIN no existe en BD | ❌ | ❌ | Warning | 200 OK |
-| PIN con metadatos | ✅ (PIN extraído) | ✅ | Info | 200 OK |
-
-> El servidor responde siempre `200 OK` independientemente del resultado, siguiendo el protocolo ADMS que espera `OK` como confirmación de recepción. La lógica de reintento es responsabilidad del dispositivo.
+La UI escucha en `site.js` mediante `window.sfHub.on(...)` con reconexión automática (`withAutomaticReconnect([0, 2000, 5000, 10000, 30000])`).
 
 ---
 
 ## Configuración
 
-### `appsettings.json`
+### `SenseFace.Web/appsettings.json`
 
 ```json
 {
   "ConnectionStrings": {
-    "Default": "Server=localhost;Database=SenseFaceDB2;User Id=sa;Password=12345678;TrustServerCertificate=True;"
+    "Default": "Server=localhost;Database=SignosControlAsistencia;User Id=sa;Password=12345678;TrustServerCertificate=True;"
   },
-  "Logging": {
-    "LogLevel": {
+  "Serilog": {
+    "MinimumLevel": {
       "Default": "Information",
-      "Microsoft.AspNetCore": "Warning",
-      "Microsoft.EntityFrameworkCore.Database.Command": "Warning",
-      "SenseFace": "Debug"
+      "Override": {
+        "Microsoft.AspNetCore": "Warning",
+        "Microsoft.EntityFrameworkCore.Database.Command": "Warning",
+        "SenseFace": "Debug"
+      }
     }
   }
 }
@@ -499,17 +379,33 @@ if (emp is null)
 
 ### Puertos
 
-| Puerto | Servicio |
+| Puerto | Servicio | Dónde se configura |
+|---|---|---|
+| `5000` (dev) | UI web + SignalR (Kestrel) | `Properties/launchSettings.json` o `appsettings.json` sección `Kestrel` |
+| `8080` | Servidor ADMS TCP | `AdmsBackgroundService.cs` línea `port: 8080` |
+
+### Logs
+
+Ubicación: `bin/Debug/net8.0/logs/` (o junto al ejecutable en producción)
+
+| Archivo | Contenido |
 |---|---|
-| `5000` | UI web + API + SignalR (Kestrel) |
-| `8080` | Servidor ADMS TCP (comunicación con el dispositivo) |
+| `senseface-YYYYMMDD.log` | Log general del sistema |
+| `adms-YYYYMMDD.log` | Solo tráfico ADMS del dispositivo |
+| `FINGERTMP_*.txt` | Snapshot de respuesta DATA QUERY FINGERTMP |
+| `USERINFO_*.txt` | Snapshot de respuesta DATA QUERY USERINFO |
 
 ### Configuración del dispositivo SenseFace 2A
 
-En el menú del equipo configurar:
-- **Server Address:** `10.8.12.67` (IP del servidor)
-- **Server Port:** `8080`
-- **Protocol:** ADMS
+En el menú del equipo: `Comm. Setting → Cloud Server Setting`
+
+| Parámetro | Valor |
+|---|---|
+| Server IP | IP del servidor (ej. `10.8.12.67`) |
+| Server Port | `8080` |
+| Enable Domain Name | OFF |
+| HTTPS | OFF |
+| Heartbeat | `10` segundos |
 
 ---
 
@@ -518,39 +414,65 @@ En el menú del equipo configurar:
 ### Requisitos
 
 - .NET 8 SDK
-- SQL Server (local o remoto)
+- SQL Server (Express o superior)
 - Dispositivo ZKTeco SenseFace 2A en la misma red
 
 ### Pasos
 
-```bash
+```powershell
 # 1. Restaurar dependencias
 dotnet restore
 
-# 2. Ejecutar migraciones (se aplican automáticamente al iniciar)
-#    O manualmente:
-dotnet ef database update --project SenseFace.Infrastructure --startup-project SenseFace.Web
-
-# 3. Iniciar la aplicación web
+# 2. Iniciar la aplicación (las migraciones se aplican automáticamente)
 cd SenseFace.Web
 dotnet run
 ```
 
-La aplicación aplica migraciones pendientes automáticamente al arrancar (`Database.Migrate()` en `ApplyMigrations()`).
+### Migraciones manuales (si se requiere)
 
-Acceder en el navegador: `http://localhost:5000`
+```powershell
+dotnet ef database update --project SenseFace.Infrastructure --startup-project SenseFace.Web
+```
+
+### Publicar para producción
+
+```powershell
+dotnet publish SenseFace.Web -c Release -r win-x64 --self-contained false -o C:\SignosControlAsistencia
+```
+
+Ver `docs/Plan-Instalacion.md` para el proceso completo de instalación en servidor con NSSM o IIS.
 
 ---
 
-## Endpoints API REST
+## Endpoints web
 
-Base URL: `http://localhost:5000/api`
+Base URL: `http://localhost:5000`
 
 | Método | Ruta | Descripción |
 |---|---|---|
-| `GET` | `/api/attendance/today` | Marcajes del día actual |
-| `GET` | `/api/devices` | Lista de dispositivos registrados |
-| `POST` | `/api/devices` | Registrar nuevo dispositivo |
+| `GET` | `/` | Dashboard |
+| `GET` | `/Attendance` | Historial de asistencia |
+| `GET` | `/Attendance/GetJson` | JSON filtrado (from, to, employeeId) |
+| `GET` | `/Attendance/ExportCsv` | CSV exportado con los filtros activos |
+| `GET` | `/Employee` | Listado de empleados |
+| `POST` | `/Employee/Create` | Crear empleado |
+| `POST` | `/Employee/Edit/{id}` | Editar empleado |
+| `POST` | `/Employee/Delete/{id}` | Eliminar empleado |
+| `GET` | `/Device` | Listado de dispositivos |
+| `POST` | `/Device/Create` | Registrar dispositivo |
+| `GET` | `/Device/Get/{id}` | Obtener datos de un dispositivo (JSON) |
+| `POST` | `/Device/Update/{id}` | Editar dispositivo |
+| `POST` | `/Device/Delete/{id}` | Eliminar dispositivo |
+| `POST` | `/Device/Toggle/{id}` | Activar/desactivar dispositivo |
+| `POST` | `/Device/SetMaster/{id}` | Marcar como dispositivo maestro |
+| `GET` | `/Enrollment` | Pantalla de enrolamiento |
+| `POST` | `/Enrollment/Start` | Iniciar captura de huella |
+| `GET` | `/Enrollment/Status/{id}` | Estado de un enrolamiento (polling fallback) |
+| `POST` | `/Enrollment/Cancel/{id}` | Cancelar enrolamiento |
+| `POST` | `/Enrollment/DeleteUser/{id}` | Eliminar empleado del sistema y todos los equipos |
+| `POST` | `/Enrollment/RemoveFromDevice` | Quitar empleado de un solo dispositivo |
+| `POST` | `/Enrollment/Share` | Compartir empleados con dispositivos destino |
+| `GET` | `/Enrollment/History` | Últimos 50 enrolamientos |
 
 ---
 
@@ -560,20 +482,21 @@ Base URL: `http://localhost:5000/api`
 Sistema SenseFace 2a/
 ├── SenseFace.Domain/
 │   ├── Entities/           # Device, Employee, Biometric, AttendanceLog,
-│   │                       # EnrollmentRequest, DeviceCommandQueue
+│   │                       # EnrollmentRequest, DeviceCommandQueue, EmployeeDevice
 │   ├── DTOs/               # AttLogDto
 │   └── Interfaces/         # IAttendanceService, IAttendanceNotifier,
-│                           # IEnrollmentNotifier
+│                           # IEnrollmentNotifier, IAdmsEventBus
 │
 ├── SenseFace.Infrastructure/
 │   ├── Persistence/        # AppDbContext, AppDbContextFactory
-│   ├── Migrations/         # InitialCreate, AddEnrollmentAndCommandQueue
+│   ├── Migrations/         # InitialCreate, AddEnrollmentAndCommandQueue,
+│   │                       # AddIsEnrolmentMaster, RemoveInOutStatus, AddEmployeeDevices
 │   └── Extensions/         # InfrastructureExtensions (AddInfrastructure, ApplyMigrations)
 │
 ├── SenseFace.Services/
 │   ├── AttendanceService.cs
 │   ├── Enrollment/
-│   │   ├── EnrollmentService.cs   # State machine + comandos ADMS
+│   │   ├── EnrollmentService.cs   # Comandos ADMS + UpsertEmployeeDevice + RemoveFromDevice
 │   │   └── EnrollmentMonitor.cs   # BackgroundService polling cada 5s
 │   └── Extensions/
 │       └── ServicesExtensions.cs
@@ -586,13 +509,16 @@ Sistema SenseFace 2a/
 │   ├── Views/               # Dashboard, Asistencia, Empleados, Dispositivos, Enrolamiento
 │   ├── Hubs/                # AttendanceHub (SignalR)
 │   ├── Notifications/       # SignalRNotifier, EnrollmentNotifier
+│   ├── Models/              # DeviceFormModel, EmployeeFormModel, DashboardViewModel
 │   ├── wwwroot/             # Bootstrap 5, DataTables, site.js, site.css
 │   ├── AdmsBackgroundService.cs
 │   └── Program.cs
 │
-├── SenseFace.Api/           # REST API independiente
-├── SenseFace.Host/          # Host consolidado (API + ADMS)
+├── SenseFace.Api/           # REST API independiente (legado)
+├── SenseFace.Host/          # Host consolidado (legado)
 ├── SenseFace.Tests/         # Pruebas unitarias
+├── docs/
+│   └── Plan-Instalacion.md  # Manual de instalación en servidor de producción
 └── README.md
 ```
 
@@ -603,11 +529,13 @@ Sistema SenseFace 2a/
 | Tecnología | Versión | Uso |
 |---|---|---|
 | .NET / ASP.NET Core | 8.0 | Framework principal |
-| Entity Framework Core | 8.x | ORM + migraciones |
-| SQL Server | 2019+ | Base de datos |
+| Entity Framework Core | 8.x | ORM + migraciones automáticas |
+| SQL Server | 2019+ | Base de datos principal |
 | SignalR | 8.0 | Notificaciones en tiempo real |
-| Bootstrap | 5.3.3 | UI |
-| DataTables.net | 1.13.8 | Tablas interactivas |
+| Serilog | — | Logging estructurado con archivos rotativos |
+| Bootstrap | 5.3.3 | UI responsiva |
+| DataTables.net | 1.13.8 | Tablas interactivas con paginado y búsqueda |
 | Bootstrap Icons | 1.11.3 | Iconografía |
 | jQuery | 3.7.1 | AJAX y manipulación DOM |
+| NSSM | 2.24 | Servicio Windows en producción |
 | ZKTeco ADMS | HTTP/1.1 TCP | Protocolo del dispositivo biométrico |

@@ -36,9 +36,6 @@ namespace SenseFace.Infrastructure.Migrations
                     b.Property<int?>("EmployeeId")
                         .HasColumnType("int");
 
-                    b.Property<int>("InOutStatus")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("PunchTime")
                         .HasColumnType("datetime2");
 
@@ -115,6 +112,9 @@ namespace SenseFace.Infrastructure.Migrations
                         .HasColumnType("nvarchar(45)");
 
                     b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsEnrolmentMaster")
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
@@ -227,6 +227,38 @@ namespace SenseFace.Infrastructure.Migrations
                     b.ToTable("Employees");
                 });
 
+            modelBuilder.Entity("SenseFace.Domain.Entities.EmployeeDevice", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DeviceId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EmployeeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("LinkSource")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("LinkedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeviceId");
+
+                    b.HasIndex("EmployeeId", "DeviceId")
+                        .IsUnique();
+
+                    b.ToTable("EmployeeDevices");
+                });
+
             modelBuilder.Entity("SenseFace.Domain.Entities.EnrollmentRequest", b =>
                 {
                     b.Property<int>("Id")
@@ -296,6 +328,25 @@ namespace SenseFace.Infrastructure.Migrations
                     b.Navigation("Employee");
                 });
 
+            modelBuilder.Entity("SenseFace.Domain.Entities.EmployeeDevice", b =>
+                {
+                    b.HasOne("SenseFace.Domain.Entities.Device", "Device")
+                        .WithMany("Employees")
+                        .HasForeignKey("DeviceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SenseFace.Domain.Entities.Employee", "Employee")
+                        .WithMany("Devices")
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Device");
+
+                    b.Navigation("Employee");
+                });
+
             modelBuilder.Entity("SenseFace.Domain.Entities.EnrollmentRequest", b =>
                 {
                     b.HasOne("SenseFace.Domain.Entities.Employee", "Employee")
@@ -310,6 +361,8 @@ namespace SenseFace.Infrastructure.Migrations
             modelBuilder.Entity("SenseFace.Domain.Entities.Device", b =>
                 {
                     b.Navigation("AttendanceLogs");
+
+                    b.Navigation("Employees");
                 });
 
             modelBuilder.Entity("SenseFace.Domain.Entities.Employee", b =>
@@ -317,6 +370,8 @@ namespace SenseFace.Infrastructure.Migrations
                     b.Navigation("AttendanceLogs");
 
                     b.Navigation("Biometrics");
+
+                    b.Navigation("Devices");
                 });
 #pragma warning restore 612, 618
         }

@@ -1,0 +1,7 @@
+﻿2026-05-02 12:10:18.036 [INF] Microsoft.EntityFrameworkCore.Migrations No migrations were applied. The database is already up to date.
+2026-05-02 12:10:18.256 [INF] SenseFace.Services.Enrollment.EnrollmentMonitor EnrollmentMonitor iniciado.
+2026-05-02 12:10:18.773 [INF] SenseFace.AdmsServer.AdmsHttpServer ADMS TcpListener iniciado en 0.0.0.0:8080
+2026-05-02 12:10:18.899 [INF] Microsoft.Hosting.Lifetime Now listening on: http://0.0.0.0:5000
+2026-05-02 12:10:18.900 [INF] Microsoft.Hosting.Lifetime Application started. Press Ctrl+C to shut down.
+2026-05-02 12:10:18.901 [INF] Microsoft.Hosting.Lifetime Hosting environment: Development
+2026-05-02 12:10:18.902 [INF] Microsoft.Hosting.Lifetime Content root path: C:\Users\admin\Documents\Sistema SenseFace 2a\SenseFace.Web

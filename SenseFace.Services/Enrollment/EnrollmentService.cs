@@ -185,7 +185,7 @@ public sealed class EnrollmentService(
     /// Procesa un template recibido y decide el siguiente paso de la state machine.
     /// Llamado por AdmsHttpServer cuando recibe POST de template biométrico.
     /// </summary>
-    public async Task ProcessReceivedTemplateAsync(
+   public async Task ProcessReceivedTemplateAsync(
         string deviceSerial, Biometric template, CancellationToken ct = default)
     {
         var req = await db.EnrollmentRequests
@@ -211,8 +211,6 @@ public sealed class EnrollmentService(
             req.Notes      = "Enrolamiento completado. Huella registrada correctamente.";
 
             logger.LogInformation("PIN={ZkId}: huella recibida vía callback → COMPLETADO", zkUserId);
-
-            _ = Task.Run(() => ReplicateToAllDevicesAsync(req.EmployeeId, deviceSerial, ct), ct);
         }
 
         await db.SaveChangesAsync(ct);
@@ -221,26 +219,6 @@ public sealed class EnrollmentService(
 
     /// <summary>
     /// Replica todos los templates almacenados del empleado a los demás dispositivos activos.
-    /// Usa comandos DATA USER + DATA BIODATA encolados vía /getrequest.
-    /// </summary>
-    public async Task ReplicateToAllDevicesAsync(
-        int employeeId, string excludeSerial, CancellationToken ct = default)
-    {
-        var targets = await db.Devices
-            .Where(d => d.IsActive && d.SerialNumber != excludeSerial)
-            .Select(d => d.SerialNumber)
-            .ToListAsync(ct);
-
-        if (targets.Count == 0)
-        {
-            logger.LogInformation("Replicación: no hay otros dispositivos activos.");
-            return;
-        }
-
-        foreach (var serial in targets)
-            await ReplicateEmployeesToDeviceAsync(new[] { employeeId }, serial, ct);
-    }
-
     /// <summary>
     /// Replica los templates almacenados de N empleados a UN dispositivo destino.
     /// Orden: DATA USER (registra perfil) → DATA UPDATE fingertmp por cada huella.
@@ -290,6 +268,9 @@ public sealed class EnrollmentService(
                     await db.SaveChangesAsync(ct);
                 }
 
+                // Registrar vínculo empleado ↔ dispositivo destino
+                await UpsertEmployeeDeviceAsync(emp.Id, targetSerial, "Share", ct);
+
                 encolados++;
                 logger.LogInformation("Replicación encolada: PIN={ZkId} → SN={SN} (DATA USER + {Count} huella(s))",
                     emp.ZkUserId, targetSerial, huellas.Count);
@@ -301,6 +282,62 @@ public sealed class EnrollmentService(
         }
 
         return encolados;
+    }
+
+    // ── Vínculos Empleado ↔ Dispositivo ─────────────────────────────────────
+
+    /// <summary>
+    /// Registra el vínculo "este empleado vive en este dispositivo".
+    /// Si ya existe el par (employeeId, deviceId), no hace nada (idempotente).
+    /// </summary>
+    internal async Task UpsertEmployeeDeviceAsync(
+        int employeeId, string deviceSerial, string source, CancellationToken ct)
+    {
+        var device = await db.Devices.FirstOrDefaultAsync(d => d.SerialNumber == deviceSerial, ct);
+        if (device is null) return;
+
+        var exists = await db.EmployeeDevices
+            .AnyAsync(ed => ed.EmployeeId == employeeId && ed.DeviceId == device.Id, ct);
+        if (!exists)
+        {
+            db.EmployeeDevices.Add(new EmployeeDevice
+            {
+                EmployeeId = employeeId,
+                DeviceId   = device.Id,
+                LinkSource = source
+            });
+            await db.SaveChangesAsync(ct);
+        }
+    }
+
+    /// <summary>
+    /// Desvincula al empleado de UN solo dispositivo:
+    /// encola DATA DELETE userinfo solo en ese equipo y elimina la fila de EmployeeDevices.
+    /// No toca Biometrics ni otros dispositivos.
+    /// </summary>
+    public async Task RemoveFromDeviceAsync(int employeeId, int deviceId, CancellationToken ct = default)
+    {
+        var emp = await db.Employees.FindAsync([employeeId], ct)
+            ?? throw new KeyNotFoundException($"Empleado {employeeId} no encontrado.");
+
+        var device = await db.Devices.FindAsync([deviceId], ct)
+            ?? throw new KeyNotFoundException($"Dispositivo {deviceId} no encontrado.");
+
+        // 1) Encolar DATA DELETE userinfo solo en ese equipo
+        var cmdId = await NextCommandIdAsync(ct);
+        db.DeviceCommandQueue.Add(MakeCommand(cmdId, device.SerialNumber, "DATA DELETE",
+            $"C:{cmdId}:DATA DELETE userinfo PIN={emp.ZkUserId}\t"));
+
+        // 2) Eliminar el vínculo
+        await db.EmployeeDevices
+            .Where(ed => ed.EmployeeId == employeeId && ed.DeviceId == deviceId)
+            .ExecuteDeleteAsync(ct);
+
+        await db.SaveChangesAsync(ct);
+
+        logger.LogInformation(
+            "RemoveFromDevice: PIN={ZkId} eliminado del equipo SN={SN} (DATA DELETE userinfo encolado)",
+            emp.ZkUserId, device.SerialNumber);
     }
 
     // ── Helpers internos ─────────────────────────────────────────────────────

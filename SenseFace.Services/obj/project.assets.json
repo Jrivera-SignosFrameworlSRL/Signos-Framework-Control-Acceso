@@ -2942,11 +2942,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Services\\SenseFace.Services.csproj",
+      "projectUniqueName": "c:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Services\\SenseFace.Services.csproj",
       "projectName": "SenseFace.Services",
-      "projectPath": "C:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Services\\SenseFace.Services.csproj",
+      "projectPath": "c:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Services\\SenseFace.Services.csproj",
       "packagesPath": "C:\\Users\\admin\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Services\\obj\\",
+      "outputPath": "c:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Services\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -2967,11 +2967,11 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Domain\\SenseFace.Domain.csproj": {
-              "projectPath": "C:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Domain\\SenseFace.Domain.csproj"
+            "c:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Domain\\SenseFace.Domain.csproj": {
+              "projectPath": "c:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Domain\\SenseFace.Domain.csproj"
             },
-            "C:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Infrastructure\\SenseFace.Infrastructure.csproj": {
-              "projectPath": "C:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Infrastructure\\SenseFace.Infrastructure.csproj"
+            "c:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Infrastructure\\SenseFace.Infrastructure.csproj": {
+              "projectPath": "c:\\Users\\admin\\Documents\\Sistema SenseFace 2a\\SenseFace.Infrastructure\\SenseFace.Infrastructure.csproj"
             }
           }
         }
